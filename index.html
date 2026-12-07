@@ -462,8 +462,8 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 .full{width:100%;border-radius:16px}
 .warn{background:rgba(255,166,0,.12);color:#FFC46B;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:90;background:#EDEAE5;color:#0B0E17;
-  border-radius:999px;padding:11px 18px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;transition:transform .35s var(--ease);max-width:calc(100% - 32px);white-space:nowrap}
+.toast{border-radius:22px!important;position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:90;background:#EDEAE5;color:#0B0E17;
+  border-radius:999px;padding:11px 18px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600;transition:transform .35s var(--ease);max-width:calc(100% - 32px);width:max-content;white-space:normal;text-align:center;line-height:1.25}
 .toast:not(.on){visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .toast.on{transform:translate(-50%,0)}
 .toast button{color:var(--red-deep);font-weight:800;height:32px;display:none}
@@ -520,7 +520,7 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-07.8';
+const APP_VERSION='2026-12-07.9';
 const NEWS='učení čtečky a nový vzhled';
 const NEWS_V='2026-12-07.2';
 const NEWS_SLIDES=[
@@ -1366,7 +1366,9 @@ setInterval(()=>{render();
 /* mapový podklad: Mapy.com (s klíčem) nebo OpenStreetMap; když nic nejde, záložní Esri */
 let baseLayers=[],mapyLogo=null;
 const BASEN={mapy:'Mapy.com',osm:'OpenStreetMap'};
-const baseWant=()=>settings.base==='osm'||!settings.mapyKey?'osm':'mapy';
+const MAPY_KEY_BUILTIN='r8JONPaHnkda1lJVaug7WeShZXJBAmoVi7HajJFplK4';
+const mapyKey=()=>settings.mapyKey||MAPY_KEY_BUILTIN;
+const baseWant=()=>settings.base==='osm'||!mapyKey()?'osm':'mapy';
 function setBase(){
   if(!map)return;baseLayers.forEach(l=>map.removeLayer(l));baseLayers=[];if(mapyLogo){map.removeControl(mapyLogo);mapyLogo=null}
   const el=$('map');el.classList.remove('esri','mapy');
@@ -1377,12 +1379,12 @@ function setBase(){
     let e=0;l.on('tileerror',()=>{if(++e===6)esri()})};
   if(baseWant()==='mapy'){
     const ret=L.Browser.retina?'@2x':'';
-    const l=L.tileLayer(`https://api.mapy.com/v1/maptiles/basic/256${ret}/{z}/{x}/{y}?lang=cs&apikey=${encodeURIComponent(settings.mapyKey)}`,{minZoom:0,maxZoom:19,
+    const l=L.tileLayer(`https://api.mapy.com/v1/maptiles/basic/256${ret}/{z}/{x}/{y}?lang=cs&apikey=${encodeURIComponent(mapyKey())}`,{minZoom:0,maxZoom:19,
       attribution:'<a href="https://api.mapy.com/copyright" target="_blank" rel="noopener">© Seznam.cz a.s. a další</a>'}).addTo(map);baseLayers=[l];el.classList.add('mapy');
     const Logo=L.Control.extend({options:{position:'bottomleft'},onAdd(){const d=L.DomUtil.create('div','mapylogo');
       d.innerHTML='<a href="https://mapy.com/" target="_blank" rel="noopener"><img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com" onerror="this.onerror=null;this.src=\'https://api.mapy.cz/img/api/logo.svg\'"></a>';L.DomEvent.disableClickPropagation(d);return d}});
     mapyLogo=new Logo().addTo(map);
-    let e=0,ok=0;l.on('tileload',()=>ok++);l.on('tileerror',()=>{if(++e===4&&!ok){toast('Mapy.com nejdou – zkontroluj API klíč. Beru OpenStreetMap.');setBase.fallback=1;map.removeLayer(l);map.removeControl(mapyLogo);mapyLogo=null;el.classList.remove('mapy');osm()}});
+    let e=0,ok=0;l.on('tileload',()=>ok++);l.on('tileerror',()=>{if(++e===4&&!ok){toast('Mapy.com nejdou – beru OpenStreetMap');setBase.fallback=1;map.removeLayer(l);map.removeControl(mapyLogo);mapyLogo=null;el.classList.remove('mapy');osm()}});
   }else osm();
 }
 let map=null,mapLayers=null,meMarker=null,lastFit='',userMoved=false,fitting=false,fitAllNow=null;
@@ -1699,16 +1701,11 @@ const PAGES={
     <h2 class="h2">Animace</h2>
     <div class="srow"><span class="t">Omezit animace<small>Zakázat animace panelů a karet</small></span><button class="sw ${settings.calm?'on':''}" data-t="calm" role="switch" aria-checked="${!!settings.calm}" aria-label="Omezit animace"></button></div>`,
   podklad:()=>`<h1 class="h1">Mapový podklad</h1><p class="lead" style="margin-bottom:10px">Jaká mapa je pod trasou v záložce Mapa.</p>
-    <button class="srow ck" data-bs="mapy"><span class="t">Mapy.com<small>${settings.mapyKey?'Klíč je nastavený':'Potřebuje bezplatný API klíč – návod dole'}</small></span>${baseWant()==='mapy'?ic('check'):''}</button>
+    <button class="srow ck" data-bs="mapy"><span class="t">Mapy.com<small>${settings.mapyKey?'Vlastní klíč':'Klíč je zabudovaný v appce'}</small></span>${baseWant()==='mapy'?ic('check'):''}</button>
     <button class="srow ck" data-bs="osm"><span class="t">OpenStreetMap<small>Bez registrace</small></span>${baseWant()==='osm'?ic('check'):''}</button>
     <h2 class="h2" style="font-size:22px">API klíč Mapy.com</h2>
-    ${row('data-e="mapyKey"','API klíč',null,settings.mapyKey?esc(settings.mapyKey.slice(0,6))+'…':'Nenastaveno')}
-    <ol class="steps">
-      <li>Otevři <a href="https://developer.mapy.com/" target="_blank" rel="noopener">developer.mapy.com</a> a přihlas se Seznam účtem.</li>
-      <li>V <b>Můj účet → Projekty a API klíče</b> vytvoř projekt (třeba „Martini rozvoz“).</li>
-      <li>Vytvoř API klíč a zkopíruj ho.</li>
-      <li>Vlož ho sem do <b>API klíč</b>. Mapa se hned přepne.</li></ol>
-    <p class="note2">Zdarma je 250 000 dlaždic měsíčně – na rozvoz to bohatě stačí. Klíč zůstává jen v tvém telefonu.</p>`,
+    ${row('data-e="mapyKey"','Vlastní API klíč',null,settings.mapyKey?esc(settings.mapyKey.slice(0,6))+'…':'Není potřeba – používá se zabudovaný')}
+    <p class="note2">Zdarma je 250 000 dlaždic měsíčně – na rozvoz to bohatě stačí.</p>`,
   navapp:()=>`<h1 class="h1">Navigační aplikace</h1><p class="lead" style="margin-bottom:10px">Tlačítko Navigace rovnou spustí trasu v téhle aplikaci.</p>
     ${['mapy','google','waze','apple'].map(v=>`<button class="srow ck" data-nv="${v}"><span class="t">${NAVN[v]}${v==='apple'?'<small>Trasu jen naplánuje, „Jet“ klepneš sám</small>':''}</span>${settings.navApp===v?ic('check'):''}</button>`).join('')}`,
   edit:k=>{const f=EDIT[k];return `<h1 class="h1">${f.label}</h1><label class="fld"><span>${f.label}</span><input id="edV" type="${f.type}" value="${esc(settings[f.key]||'')}" placeholder="${f.ph}" ${f.ac?`autocomplete="${f.ac}"`:''}></label>${f.hint?`<p class="hint">${f.hint}</p>`:''}<div class="btns" style="max-width:none;margin-top:14px"><button class="btn pri" id="edSave">Uložit</button></div>`},
@@ -1758,11 +1755,11 @@ const BIND={
         setTimeout(()=>{location.href=`mailto:${encodeURIComponent(settings.fbEmail)}?subject=${encodeURIComponent('Martini rozvoz – zpětná vazba')}&body=${encodeURIComponent(body)}`},300)}}},
   vzhled:()=>{bindRows();$('pBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{settings.theme=b.dataset.th;saveSettings();applyTheme();showPage('vzhled')})},
   podklad:()=>{bindRows();$('pBody').querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{
-      if(b.dataset.bs==='mapy'&&!settings.mapyKey){openPage('edit','mapyKey');return}
+      if(b.dataset.bs==='mapy'&&!mapyKey()){openPage('edit','mapyKey');return}
       settings.base=b.dataset.bs;saveSettings();setBase();showPage('podklad');toast('Mapa: '+BASEN[baseWant()])})},
   navapp:()=>{$('pBody').querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{settings.navApp=b.dataset.nv;saveSettings();showPage('navapp');toast('Navigace: '+NAVN[settings.navApp])})},
   stats:()=>{$('stRange').onclick=e=>{const b=e.target.closest('button');if(!b)return;statRange=b.dataset.r;showPage('stats')}},
-  edit:k=>{const f=EDIT[k],sv=()=>{settings[f.key]=$('edV').value.trim();saveSettings();if(k==='city')orders.filter(o=>!o.city).forEach(o=>{o.geoQ='';o.lat=null});if(k==='mapyKey'){settings.base=settings.mapyKey?'mapy':'osm';saveSettings();setBase()}closePage();toast('Uloženo')};
+  edit:k=>{const f=EDIT[k],sv=()=>{settings[f.key]=$('edV').value.trim();saveSettings();if(k==='city')orders.filter(o=>!o.city).forEach(o=>{o.geoQ='';o.lat=null});if(k==='mapyKey'){settings.base='mapy';saveSettings();setBase()}closePage();toast('Uloženo')};
     $('edSave').onclick=sv;$('edV').onkeydown=e=>{if(e.key==='Enter')sv()};setTimeout(()=>$('edV').focus(),350)},
   smeny:()=>{
     if($('startShift'))$('startShift').onclick=()=>{settings.shiftStart=Date.now();saveSettings();showPage('smeny');toast('Směna začala')};
