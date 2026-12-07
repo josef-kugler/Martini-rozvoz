@@ -295,6 +295,105 @@ a.dr{color:var(--ink)}
 .thumbs button.on[data-v="1"]{background:rgba(77,184,76,.15);color:var(--green-ink)}
 .thumbs button.on[data-v="-1"]{background:rgba(232,64,43,.13);color:var(--red-ink)}
 .srow.ck>svg.i:first-child{color:var(--ink)}
+/* ================= Liquid Glass ================= */
+:root{--gl-bg:rgba(255,255,255,.52);--gl-edge:rgba(255,255,255,.75);--gl-hi:rgba(255,255,255,.85);--gl-sh:0 10px 34px rgba(20,22,40,.16),0 2px 6px rgba(20,22,40,.08);--gl-tint:rgba(255,255,255,.18)}
+:root:not([data-theme=light]){--gl-bg:rgba(30,34,50,.55);--gl-edge:rgba(255,255,255,.16);--gl-hi:rgba(255,255,255,.22);--gl-sh:0 12px 36px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.3);--gl-tint:rgba(255,255,255,.05)}
+.glass{position:relative;background:var(--gl-bg);-webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.04);backdrop-filter:blur(22px) saturate(190%) brightness(1.04);
+  border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),inset 0 -1px 1px rgba(255,255,255,.08),var(--gl-sh);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(160deg,var(--gl-tint) 0%,transparent 38%,transparent 70%,rgba(255,255,255,.10) 100%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--card)}}
+@media (prefers-reduced-transparency:reduce){.glass{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* horní lišta – průsvitná, obsah pod ní prosvítá */
+.top{background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 80%,transparent) 70%,transparent 100%);padding-bottom:10px}
+.rbtn{background:var(--gl-bg);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),0 4px 16px rgba(20,22,40,.12)}
+.cam{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12),0 8px 22px rgba(232,64,43,.38)}
+.tabs{background:transparent;padding:0 10px 6px;top:calc(env(safe-area-inset-top) + 62px);pointer-events:none}
+.tabs>*{pointer-events:auto}
+.tabs .route{width:auto;height:36px;padding:0 12px;gap:6px;color:var(--ink);background:var(--gl-bg)}
+.tabs .route.on{background:var(--red);color:#fff;border-color:rgba(255,255,255,.35)}
+.tabs .route::after{content:"Trasa";font-size:14px;font-weight:700}
+.sum{height:36px;padding:0 13px;border-radius:999px;margin-left:auto}
+.sum:empty{display:none}
+/* spodní plovoucí dok */
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;display:flex;gap:0;padding:5px;border-radius:999px;width:min(calc(100% - 28px),420px)}
+.dock .tb{flex:1;position:relative;z-index:1;height:56px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);background:none;transition:color .25s}
+.dock .tb .ti{position:relative;display:grid;place-items:center}
+.dock .tb svg{width:24px;height:24px}
+.dock .tb .tl{font-size:12px;font-weight:600;letter-spacing:.01em}
+.dock .tb.on{color:var(--red-ink)}
+.dock .bd{position:absolute;top:-6px;right:-12px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card);font-style:normal}
+.dock .pill{position:absolute;left:0;top:5px;bottom:5px;border-radius:999px;z-index:0;
+  background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.25);
+  transition:transform .42s cubic-bezier(.34,1.45,.5,1),width .42s cubic-bezier(.34,1.45,.5,1),scale .18s}
+:root:not([data-theme=light]) .dock .pill{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.dock .pill.squish{scale:1.06 .92}
+main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+/* mapa přes celou obrazovku pod sklem */
+body.mapmode #mapWrap{position:fixed;inset:0;height:auto;margin:0;border-radius:0;z-index:0}
+body.mapmode .top,body.mapmode .tabs{background:transparent}
+body.mapmode .tabs{display:none}
+body.mapmode .brand{flex:0 1 auto;margin-right:auto;padding:6px 14px;border-radius:999px;background:var(--gl-bg);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),0 4px 16px rgba(20,22,40,.12)}
+body.mapmode .brand b{font-size:18px}
+body.mapmode .leaflet-bottom{bottom:calc(80px + env(safe-area-inset-bottom))}
+body.mapmode .leaflet-control-attribution{border-radius:8px 0 0 8px}
+body.mapmode .mapcard{bottom:calc(100px + env(safe-area-inset-bottom))}
+body.mapmode .mapcard{bottom:calc(84px + env(safe-area-inset-bottom));left:12px;right:12px}
+body.mapmode .mctl{margin-top:calc(env(safe-area-inset-top) + 74px)!important}
+.mapcard{background:var(--gl-bg)!important;-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),var(--gl-sh)!important;border-radius:28px}
+.mctl button{background:var(--gl-bg);-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),0 6px 18px rgba(20,22,40,.16)}
+.toast{background:var(--gl-bg)!important;color:var(--ink)!important;-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--gl-edge);box-shadow:inset 0 1px 0 var(--gl-hi),var(--gl-sh);bottom:calc(86px + env(safe-area-inset-bottom))}
+.toast button{color:var(--red-ink)!important}
+.drawer{background:color-mix(in srgb,var(--drawer) 78%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-right:1px solid var(--gl-edge)}
+.ov{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.phead{background:transparent!important}
+.page.scrolled .phead{background:color-mix(in srgb,var(--bg) 70%,transparent)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.page,.fb{z-index:50}
+.sheet{background:color-mix(in srgb,var(--sheet) 82%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-top:1px solid var(--gl-edge)}
+@media(max-width:340px){.dock .tb .tl{font-size:11px}.dock .tb{height:52px}}
+.learnok{display:flex;gap:10px;align-items:flex-start;background:rgba(77,184,76,.13);color:var(--green-ink);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+:root:not([data-theme=light]) .learnok{color:#8EE08D}
+.learnok svg{width:18px;height:18px;flex:none;margin-top:1px}
+.logo{width:40px;height:40px;flex:none;border-radius:12px;box-shadow:0 4px 12px rgba(201,42,22,.3),inset 0 1px 0 rgba(255,255,255,.4);overflow:hidden;margin-left:2px}
+.logo svg{display:block;width:100%;height:100%}
+.brand{padding-left:0}
+@media(max-width:370px){.logo{display:none}}
+body.mapmode .logo{display:none}
+/* co je nového */
+.wn{position:fixed;inset:0;z-index:85;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(22px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 60% at 50% 0%,rgba(232,64,43,.22),transparent 60%),var(--bg);transform:translateY(100%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+.wn.on{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+.wn .wh{display:flex;align-items:center;gap:10px}
+.wn .wh b{flex:1;text-align:center;font-size:19px;font-weight:700;margin-right:46px}
+.wn .slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px}
+.wn .slides::-webkit-scrollbar{display:none}
+.wn .sl{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;min-width:0}
+.wn .art{width:min(64vw,260px);aspect-ratio:1;border-radius:46px;display:grid;place-items:center;margin-bottom:34px;position:relative}
+.wn .art svg{width:46%;height:46%;color:var(--red-ink);stroke-width:1.6}
+.wn .art .ring{position:absolute;inset:-14px;border-radius:56px;border:1px solid var(--gl-edge);opacity:.6}
+.wn h2{font:900 34px/1.08 var(--head);margin:0 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.wn p{font-size:18px;color:var(--muted);margin:0;max-width:30ch;text-wrap:balance}
+.wn .dots{display:flex;justify-content:center;gap:7px;margin:18px 0 22px}
+.wn .dots i{width:8px;height:8px;border-radius:9px;background:var(--faint);opacity:.5;transition:width .3s,background .3s,opacity .3s}
+.wn .dots i.on{width:28px;background:var(--red);opacity:1}
+/* odpočet do doručení (vyzvednutá) */
+.strip .tm.tcd{gap:0}
+.cd{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.cd small{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+.cd i{font-style:normal;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.cd.neg i{background:#fff;color:var(--red-deep);border-radius:7px;padding:1px 6px 0;font-size:17px;margin-top:2px}
+/* animace: přepnutí záložek, kapsle, změna stavu */
+@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+main.in-r{animation:inR .38s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL .38s cubic-bezier(.32,.72,0,1)}
+#mapWrap.in-r,#mapWrap.in-l{animation:mapIn .35s ease}
+@keyframes mapIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes blob{0%{scale:1 1}30%{scale:1.16 .86}60%{scale:.96 1.05}100%{scale:1 1}}
+.dock .pill.blob{animation:blob .5s cubic-bezier(.32,.72,0,1)}
+@keyframes pop{0%{transform:scale(.96);filter:brightness(1.15)}55%{transform:scale(1.015)}100%{transform:none;filter:none}}
+.card.pop{animation:pop .5s cubic-bezier(.32,.72,0,1)}
+.card.pop .strip{animation:stripIn .6s ease}
+@keyframes stripIn{from{filter:brightness(1.35) saturate(.7)}to{filter:none}}
 /* hodnocení */
 .fb{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .4s var(--ease),visibility 0s .4s;visibility:hidden}
 .fb.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
@@ -350,13 +449,15 @@ a.dr{color:var(--ink)}
 <body>
 <header class="top">
   <button class="rbtn" id="btnMenu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="brand"><b>Martini</b><span id="sub"><i class="dot" id="dot"></i><em id="subT" style="font-style:normal">Rozvoz</em></span></div>
+  <span class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A4D"/><stop offset="1" stop-color="#C92A16"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg1)"/><path d="M11 13.5c8.5-3.6 17.5-3.6 26 0L24 38z" fill="#FFD9A0"/><path d="M11 13.5c8.5-3.6 17.5-3.6 26 0l-1.6 3.4c-7.4-3-15.4-3-22.8 0z" fill="#fff" opacity=".95"/><circle cx="20" cy="21" r="2.6" fill="#E8402B"/><circle cx="27.5" cy="22" r="2.3" fill="#E8402B"/><circle cx="23.5" cy="28.5" r="2.1" fill="#E8402B"/><path d="M6 33h6M4 38h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/></svg></span><div class="brand"><b>Martini</b><span id="sub"><i class="dot" id="dot"></i><em id="subT" style="font-style:normal">Rozvoz</em></span></div>
   <button class="rbtn" id="btnAdd" aria-label="Přidat z galerie nebo ručně"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button class="cam" id="btnCam" aria-label="Vyfotit účtenku"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg><span class="ct">Foto</span></button>
 </header>
 <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="inGal" accept="image/*" hidden>
-<nav class="tabs"><button id="tabA" class="tb on">Seznam</button><button id="tabM" class="tb">Mapa</button><button id="tabD" class="tb">Doručené</button><button id="btnRoute" class="route" aria-pressed="false" title="Seřadit podle trasy"></button><div class="sum" id="sum"></div></nav>
+<nav class="tabs"><button id="btnRoute" class="route glass" aria-pressed="false" title="Seřadit podle trasy"></button><div class="sum glass" id="sum"></div></nav>
+<nav class="dock glass" id="dock" aria-label="Sekce"><span class="pill" id="pill"></span>
+  <button id="tabA" class="tb on"></button><button id="tabM" class="tb"></button><button id="tabD" class="tb"></button></nav>
 <main>
   <div id="list"></div>
 </main>
@@ -365,6 +466,11 @@ a.dr{color:var(--ink)}
 <div class="ov" id="ovD"></div>
 <aside class="drawer" id="drawer" aria-label="Menu"></aside>
 <section class="page" id="page" role="dialog" aria-modal="true"><div class="phead"><button class="rbtn" id="pBack" aria-label="Zpět"><svg class="i" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><span class="ttl" id="pTtl"></span></div><div class="pbody" id="pBody"></div></section>
+<section class="wn" id="wn" role="dialog" aria-modal="true" aria-labelledby="wnT">
+  <div class="wh"><button class="rbtn" id="wnX" aria-label="Zavřít"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button><b id="wnT">Co je nového</b></div>
+  <div class="slides" id="wnS"></div><div class="dots" id="wnD"></div>
+  <button class="btn pri" id="wnNext" style="max-width:none">Pokračovat</button>
+</section>
 <section class="fb" id="fb" role="dialog" aria-modal="true" aria-labelledby="fbT">
   <button class="x" id="fbX" aria-label="Zavřít"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <h1 class="h1" id="fbT">Zpětná vazba</h1>
@@ -388,8 +494,14 @@ a.dr{color:var(--ink)}
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-11-24.14';
-const NEWS='nové Nastavení a oznámení na telefonu';
+const APP_VERSION='2026-12-07.3';
+const NEWS='učení čtečky a nový vzhled';
+const NEWS_V='2026-12-07.2';
+const NEWS_SLIDES=[
+  ['spark','Čtečka se učí','Když po vyfocení něco opravíš, appka si to zapamatuje a příště účtenku přečte správně.'],
+  ['user','Stálí zákazníci','Podle telefonu pozná zákazníka, u kterého už jsi byl, a doplní adresu i jméno.'],
+  ['star','Liquid Glass','Nový skleněný vzhled s plovoucí lištou dole a mapou přes celou obrazovku.'],
+  ['chart','Přesnost čtení','V Nastavení → Učení čtečky uvidíš, jak přesně appka čte a co nejčastěji opravuješ.']];
 let updChecked=0;
 async function checkUpdate(){
   if(!/^https?:$/.test(location.protocol)||Date.now()-updChecked<60000)return;updChecked=Date.now();
@@ -438,6 +550,10 @@ const P={
   up:'<path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 1.9 2.6l-2.3 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.8a2 2 0 0 0 1.8-1.1L12 2a3.1 3.1 0 0 1 3 3.9z"/>',
   down2:'<path d="M17 14V2M9 18.1 10 14H4.2a2 2 0 0 1-1.9-2.6l2.3-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.8a2 2 0 0 0-1.8 1.1L12 22a3.1 3.1 0 0 1-3-3.9z"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  map:'<path d="M9 3 3 6v15l6-3 6 3 6-3V3l-6 3z"/><path d="M9 3v15M15 6v15"/>',
+  checkc:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   bill:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
   ccard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
   money:'<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
@@ -493,6 +609,55 @@ function detectPay(t){t=t.toLowerCase();
   if(/kart|termin/.test(t))return 'karta';
   if(/online|zaplacen|uhrazen|předem|predem|gopay|comgate|stripe|qr/.test(t))return 'zaplaceno';
   return '';
+}
+/* ---------- učení z opravených účtenek (jen v telefonu) ---------- */
+const LKEY='martini.learn.v1';
+let learn={tok:{},fld:{},cust:{},log:[]},tokHits=0;
+try{Object.assign(learn,JSON.parse(localStorage.getItem(LKEY)||'{}'))}catch(e){}
+const saveLearn=()=>{try{localStorage.setItem(LKEY,JSON.stringify(learn))}catch(e){learn.log=learn.log.slice(-40);try{localStorage.setItem(LKEY,JSON.stringify(learn))}catch(e2){}}};
+const LF=['num','street','city','name','phone','collect','total','pay','deliverAt','note'];
+const phoneKey=p=>(p||'').replace(/\D/g,'').slice(-9);
+const norm=s=>(s??'')+''.trim();
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// opraví čtený text podle naučených chyb (slovo za slovo)
+function applyTokens(text){
+  if(settings.learnOff)return text;
+  for(const [bad,v] of Object.entries(learn.tok)){if(v.n<1||bad.length<3)continue;
+    text=text.replace(new RegExp('(^|[^\\p{L}\\d])'+reEsc(bad)+'(?=$|[^\\p{L}\\d])','gu'),(m,p)=>{tokHits++;return p+v.to})}
+  return text;
+}
+// opraví přečtená pole podle dřívějších oprav a známých zákazníků
+function applyLearned(o){
+  const hits=[],fill=[];if(settings.learnOff)return {hits,fill};
+  for(const f of ['street','city','name']){const v=norm(o[f]);if(!v)continue;const m=learn.fld[f+'|'+v.toLowerCase()];if(m&&m.n>=1&&m.to!==v){o[f]=m.to;hits.push(f)}}
+  const c=learn.cust[phoneKey(o.phone)];
+  if(c){for(const f of ['street','city','name'])if(!o[f]&&c[f]){o[f]=c[f];fill.push(f)}
+    if(c.lat&&o.street===c.street&&(o.city||'')===(c.city||'')){o.lat=c.lat;o.lon=c.lon;o.geoQ='cust';o.geoApprox=false}
+    o.known=c.n||1}
+  return {hits,fill};
+}
+function wordsDiff(a,b){ // stejný počet slov → páry chybné→správné slovo
+  const A=a.split(/\s+/),B=b.split(/\s+/);if(A.length!==B.length)return [];
+  return A.map((w,i)=>[w,B[i]]).filter(([x,y])=>x!==y&&x.length>=3&&y.length>=2&&!/^\d+$/.test(x));
+}
+// po uložení: porovná, co čtečka přečetla, s tím, co jsi opravil
+function learnFrom(ocr,fin){
+  if(settings.learnOff)return 0;
+  const diff={};let fixed=0,total=0;
+  for(const f of LF){const a=norm(ocr[f]),b=norm(fin[f]);if(!a&&!b)continue;total++;
+    if(a!==b){diff[f]=[a,b];fixed++;
+      if(a&&b&&['street','city','name'].includes(f)){const k=f+'|'+a.toLowerCase();learn.fld[k]={to:b,n:((learn.fld[k]||{}).n||0)+1};
+        for(const [x,y] of wordsDiff(a,b)){const t=learn.tok[x]||{to:y,n:0};if(t.to!==y){t.to=y;t.n=0}t.n++;learn.tok[x]=t}}}}
+  const it=a=>(a||[]).map(i=>i.q+'x '+i.name).join('|');if(it(ocr.items)!==it(fin.items)){diff.items=1;fixed++}total++;
+  learn.log.push({t:Date.now(),fixed,total,f:Object.keys(diff)});learn.log=learn.log.slice(-120);
+  const pk=phoneKey(fin.phone);
+  if(pk.length===9&&fin.street){const c=learn.cust[pk]||{n:0};Object.assign(c,{street:fin.street,city:fin.city,name:fin.name||c.name,n:c.n+1});if(fin.lat){c.lat=fin.lat;c.lon=fin.lon}learn.cust[pk]=c}
+  saveLearn();return fixed;
+}
+function learnStats(){
+  const L=learn.log,n=L.length,ok=L.filter(x=>!x.fixed).length,fc={};L.forEach(x=>x.f.forEach(f=>fc[f]=(fc[f]||0)+1));
+  const fields=L.reduce((s,x)=>s+x.total,0),bad=L.reduce((s,x)=>s+x.fixed,0);
+  return {n,ok,acc:fields?Math.round((1-bad/fields)*100):null,fc,tok:Object.keys(learn.tok).length,fld:Object.keys(learn.fld).length,cust:Object.keys(learn.cust).length};
 }
 function parseReceipt(text){
   const L=text.replace(/\r/g,'').split('\n').map(l=>l.replace(/[ \t]+/g,' ').replace(/^[^\p{L}\d+#]+/u,'').replace(/[|\s]+$/g,'').trim()).filter(Boolean);
@@ -622,7 +787,8 @@ function getWorker(){
   }).catch(e=>{workerP=null;throw new Error(errText(e))});
   return workerP;
 }
-async function ocr(canvas){const w=await getWorker();return (await w.recognize(canvas)).data.text||''}
+let ocrOverride=null;
+async function ocr(canvas){if(ocrOverride)return ocrOverride();const w=await getWorker();return (await w.recognize(canvas)).data.text||''}
 if(ONWEB)setTimeout(()=>{getWorker().catch(()=>{})},800);
 
 /* ================= geokódování (pro přesnou navigaci) ================= */
@@ -714,9 +880,9 @@ function toast(msg,undo){
 $('toastBtn').onclick=()=>{undoFn&&undoFn();$('toast').classList.remove('on')};
 
 /* ================= formulář ================= */
-function formHtml(o,warn){
+function formHtml(o,warn,info){
   const seg=['hotove:Hotově','karta:Kartou','zaplaceno:Zaplaceno'].map(s=>{const [v,l]=s.split(':');return `<button type="button" data-pay="${v}" class="${o.pay===v?'on':''}">${l}</button>`}).join('');
-  return `${warn?`<div class="warn">${esc(warn)}</div>`:''}${o.photo?`<img class="prev" src="${o.photo}" alt="Fotka účtenky">`:''}
+  return `${warn?`<div class="warn">${esc(warn)}</div>`:''}${info?`<div class="learnok">${ic('spark')}<span>${esc(info)}</span></div>`:''}${o.photo?`<img class="prev" src="${o.photo}" alt="Fotka účtenky">`:''}
   <div class="two"><label class="fld"><span>Číslo</span><input id="fNum" inputmode="numeric" value="${esc(o.num)}" placeholder="např. 63"></label>
   <label class="fld"><span>Doručit v</span><input id="fAt" value="${esc(o.deliverAt)}" placeholder="např. 20:45"></label></div>
   <label class="fld"><span>Ulice a číslo</span><input id="fStreet" value="${esc(o.street)}" placeholder="např. Dělnická 767" autocomplete="off"></label>
@@ -742,11 +908,13 @@ function readForm(o){
   o.phone=$('fPhone').value.trim();o.name=$('fName').value.trim();o.collect=num($('fCollect').value);o.total=num($('fTotal').value);
   o.note=$('fNote').value.trim();o.items=itemsFromLines($('fItems').value.split('\n').map(l=>l.trim()).filter(Boolean));return o;
 }
-function editOrder(o,isNew,warn){
+function editOrder(o,isNew,warn,info){
   const d=JSON.parse(JSON.stringify(o));
-  openSheet(isNew?'Nová objednávka':'Upravit objednávku',formHtml(d,warn),isNew?'Přidat':'Uložit',()=>{
+  openSheet(isNew?'Nová objednávka':'Upravit objednávku',formHtml(d,warn,info),isNew?'Přidat':'Uložit',()=>{
     readForm(d);
     if(!d.street&&!d.phone){$('fStreet').style.borderColor='var(--red)';$('fStreet').focus();toast('Doplň adresu nebo telefon');return}
+    if(isNew&&d.ocr){const f=learnFrom(d.ocr,d);delete d.ocr;if(f)setTimeout(()=>toast(`Naučeno z ${f} ${f===1?'opravy':f<5?'oprav':'oprav'} – příště to přečtu líp`),900)}
+    else if(d.phone&&d.street){const pk=phoneKey(d.phone);if(pk.length===9){learn.cust[pk]=Object.assign(learn.cust[pk]||{n:0},{street:d.street,city:d.city,name:d.name});saveLearn()}}
     let tgt=d;if(isNew){orders.push(d);if(!settings.shiftStart){settings.shiftStart=Date.now();saveSettings()}}else{Object.assign(o,d);tgt=o}
     save();render();closeSheet();if(isNew)beep(988);toast(isNew?`#${d.num} přidána`:'Uloženo');
     geocode(tgt);
@@ -775,14 +943,19 @@ async function handleFile(file){
       if(best&&best.parsed.street&&best.parsed.phone&&best.parsed.collect!=='')break; // vše důležité máme
       if(mode!=='crop')label=mode==='full'?'Zkouším celou fotku…':'Zkouším otočit fotku…';
       const r=pre||await prepImage(first.im,mode);
-      const text=await ocr(r.canvas),parsed=parseReceipt(text),q=quality(parsed);
-      if(!best||q>best.q)best={q,text,parsed};
+      tokHits=0;const rawText=await ocr(r.canvas),text=applyTokens(rawText),tok=tokHits,parsed=parseReceipt(text),q=quality(parsed);
+      if(!best||q>best.q)best={q,text,parsed,tok};
     }
-    o.raw=best.text;Object.assign(o,best.parsed);geocode(o);
+    o.raw=best.text;Object.assign(o,best.parsed);
+    const learned=applyLearned(o),FN={street:'ulici',city:'obec',name:'jméno'};
+    o.ocr=JSON.parse(JSON.stringify(Object.fromEntries([...LF,'items'].map(k=>[k,o[k]]))));
+    if(!o.lat)geocode(o);
     const dup=o.num&&orders.find(x=>x.num===o.num&&x.status!=='dorucena');
     const miss=['street','phone','collect'].filter(k=>!o[k]).map(k=>({street:'adresu',phone:'telefon',collect:'částku'}[k]));
     if(!o.num)o.num=String(nextNum());
-    editOrder(o,true,dup?`Objednávka #${o.num} už v seznamu je – zkontroluj, jestli nejde o stejnou účtenku.`:miss.length?`Nepodařilo se přečíst ${miss.join(', ')} – doplň prosím.`:'');
+    editOrder(o,true,dup?`Objednávka #${o.num} už v seznamu je – zkontroluj, jestli nejde o stejnou účtenku.`:miss.length?`Nepodařilo se přečíst ${miss.join(', ')} – doplň prosím.`:'',[o.known?`Známý zákazník (${o.known}×)${learned.fill.length?' – doplnil jsem '+learned.fill.map(f=>FN[f]).join(', '):''}`:'',
+      learned.hits.length?'Opravil jsem '+learned.hits.map(f=>FN[f]).join(', ')+' podle tvých dřívějších oprav':'',
+      best.tok?`Opraveno ${best.tok} ${best.tok===1?'slovo':best.tok<5?'slova':'slov'} podle naučených chyb`:''].filter(Boolean).join('. '));
   }catch(err){
     o.num=String(nextNum());editOrder(o,true,`Účtenku se nepodařilo přečíst: ${errText(err)}. Doplň údaje ručně.`);
   }finally{busy=false}
@@ -912,11 +1085,15 @@ const fmtDiff=m=>Math.abs(m)<100?String(m):(m<0?'-':'')+Math.round(Math.abs(m)/6
 function ago(t){const m=Math.floor((Date.now()-t)/60000);return m<1?'právě teď':m<60?`před ${m} min`:`před ${Math.floor(m/60)} h ${m%60} min`}
 const PAYW={hotove:'hotově',karta:'kartou',zaplaceno:'zaplaceno'};
 
+let justChanged=null,jcT=0;
 function cardHtml(o){
   const tm=timing(o),tel=telHref(o.phone),hasAddr=!!o.street,open=opened.has(o.id),act=o.status!=='dorucena';
   const si=act&&settings.sort==='route'&&route?route.ids.indexOf(o.id):-1;
   const late=tm.diff!=null&&tm.diff<0&&act;
-  const right=tm.txt?`${ic('clock')}${esc(tm.txt)}${tm.diff!=null&&act?`<em>${fmtDiff(tm.diff)}</em>`:''}`:`${ic('clock')}${ago(o.created).replace('před ','')}`;
+  let cd=null; // minuty do doručení (jen vyzvednutá)
+  if(o.status==='jedu'){if(tm.diff!=null)cd=tm.diff;else if(route&&route.eta&&route.eta[o.id])cd=Math.max(0,Math.round((route.eta[o.id]-Date.now())/60000))}
+  const right=o.status==='jedu'?(cd!=null?`<span class="cd${cd<0?' neg':''}"><small>Doručit</small><i>${cd<0?'−'+fmtDiff(-cd):fmtDiff(cd)}</i></span>`:tm.txt==='ihned'?`<span class="cd"><small>Doručit</small><i>ihned</i></span>`:`${ic('clock')}${ago(o.created).replace('před ','')}`)
+    :tm.txt?`${ic('clock')}${esc(tm.txt)}${tm.diff!=null&&act?`<em>${fmtDiff(tm.diff)}</em>`:''}`:`${ic('clock')}${ago(o.created).replace('před ','')}`;
   const has=o.collect!==''&&o.collect!=null;
   const cash=o.pay==='zaplaceno'?`<span class="cash paid">${ic('check')}Zaplaceno</span>`
     :o.pay==='karta'?`<span class="cash kart">${ic('ccard')}${has?kc(o.collect):'?'}</span>`
@@ -925,8 +1102,8 @@ function cardHtml(o){
   const payRow=o.pay==='zaplaceno'?`Zaplaceno online${o.total?` · ${kc(o.total)}`:''}`:`Vybrat ${PAYW[o.pay]||''}: <b>${has?kc(o.collect):'?'}</b>`;
   const bar=act?`<div class="slide" data-to="${o.status==='nova'?'jedu':'dorucena'}"><span class="lbl">${o.status==='nova'?'Vyzvednuta':'Doručena'}</span><div class="knob">${ic('right')}</div></div>`
     :`<button class="back" data-a="nova">${ic('undo')}Vrátit</button>`;
-  return `<article class="card st-${o.status} pay-${o.pay||'nevim'}${open?' open':''}${late?' late':''}" data-id="${o.id}">
-  <div class="strip">${si>=0?`<span class="stop" title="Pořadí zastávky">${si+1}</span>`:''}<b>#${esc(o.num||'–')}</b>${o.status==='jedu'?ic('truck').replace('class="i"','class="i veze" aria-label="Vezu"'):''}${cash}<span class="tm">${right}</span></div>
+  return `<article class="card${o.id===justChanged?' pop':''} st-${o.status} pay-${o.pay||'nevim'}${open?' open':''}${late?' late':''}" data-id="${o.id}">
+  <div class="strip">${si>=0?`<span class="stop" title="Pořadí zastávky">${si+1}</span>`:''}<b>#${esc(o.num||'–')}</b>${o.status==='jedu'?ic('truck').replace('class="i"','class="i veze" aria-label="Vezu"'):''}${cash}<span class="tm${o.status==='jedu'?' tcd':''}">${right}</span></div>
   <div class="cbody">
     <div class="addr"><b>${esc(o.street||'Bez adresy')}</b><span>${esc(o.city||settings.city||'')}</span></div>${si>=0?`<span class="eta">${o.geoApprox?'<span title="Poloha přibližně" style="color:#FFC46B">~ </span>':''}≈ <b>${hhmm(route.eta[o.id])}</b></span>`:''}
     <button class="toggle" data-a="toggle" aria-label="${open?'Skrýt':'Zobrazit'} detail" aria-expanded="${open}"><span>${ic('down')}</span></button>
@@ -952,7 +1129,7 @@ function cardHtml(o){
 </article>`;
 }
 function setStatus(o,to){
-  const prev=o.status;o.status=to;if(to==='dorucena')o.done=Date.now();
+  const prev=o.status;o.status=to;justChanged=o.id;clearTimeout(jcT);jcT=setTimeout(()=>{justChanged=null},900);if(to==='dorucena')o.done=Date.now();
   beep(to==='dorucena'?1046:to==='jedu'?784:523);
   save();render();
   toast(to==='jedu'?`#${o.num} vyzvednuta`:to==='dorucena'?`#${o.num} doručena`:`#${o.num} vrácena`,()=>{o.status=prev;save();render()});
@@ -1002,17 +1179,23 @@ $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('poin
 
 /* ================= vykreslení ================= */
 function sortKey(o){const t=timing(o);return t.diff!=null?t.diff:1e6+(parseInt(o.num)||0)}
+function movePill(){const on=$('tab'+tab),p=$('pill');if(!on||!p)return;p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`}
+addEventListener('resize',()=>movePill());
+// „tekuté“ stlačení kapsle při přepnutí
+['A','M','D'].forEach(t=>{const b=$('tab'+t);b.addEventListener('pointerdown',()=>{$('pill').classList.add('squish')});b.addEventListener('pointerup',()=>setTimeout(()=>$('pill').classList.remove('squish'),120))});
 function render(){
   if(drag)return;
   const act=orders.filter(o=>o.status!=='dorucena'),done=orders.filter(o=>o.status==='dorucena');
-  $('tabA').textContent=`Seznam ${act.length}`;$('tabD').textContent=`Hotovo ${done.length}`;
+  const tbH=(i,l,n)=>`<span class="ti">${ic(i)}${n?`<b class="bd">${n}</b>`:''}</span><span class="tl">${l}</span>`;
+  $('tabA').innerHTML=tbH('list','Seznam',act.length);$('tabM').innerHTML=tbH('map','Mapa',0);$('tabD').innerHTML=tbH('checkc','Hotovo',done.length);
   ['A','M','D'].forEach(t=>$('tab'+t).classList.toggle('on',tab===t));
+  movePill();document.body.classList.toggle('mapmode',tab==='M');
   document.querySelector('main').style.display=tab==='M'?'none':'';$('mapWrap').classList.toggle('on',tab==='M');
-  const rb=$('btnRoute');rb.classList.toggle('on',settings.sort==='route');rb.setAttribute('aria-pressed',settings.sort==='route');rb.innerHTML=ic('route');rb.setAttribute('aria-label','Seřadit podle trasy');rb.style.display=tab==='A'?'':'none';
+  const rb=$('btnRoute');rb.classList.toggle('on',settings.sort==='route');rb.setAttribute('aria-pressed',settings.sort==='route');rb.innerHTML=ic('route');rb.setAttribute('aria-label','Seřadit podle trasy');rb.style.visibility=tab==='A'?'':'hidden';
   const sum=(arr,p)=>arr.filter(o=>o.pay===p).reduce((s,o)=>s+(+o.collect||0),0);
   const jedu=act.filter(o=>o.status==='jedu');
   const sh=settings.shiftStart;$('dot').classList.toggle('on',!!sh);
-  $('subT').textContent=sh?(innerWidth<380?`Směna od ${hhmm(sh)}`:`Ve směně od ${hhmm(sh)}`):'Mimo směnu';
+  $('subT').textContent=sh?(innerWidth<430?`Směna od ${hhmm(sh)}`:`Ve směně od ${hhmm(sh)}`):'Mimo směnu';
   const src=tab==='D'?done:act;
   const cs=sum(src,'hotove');$('sum').innerHTML=cs?`${ic('bill')}<b>${kc(cs)}</b>`:'';$('sum').title=tab==='A'?'Hotovost k vybrání':'Vybraná hotovost';
   let html='';
@@ -1038,8 +1221,12 @@ function render(){
   if(tab==='M')renderMap();
 }
 $('btnRoute').onclick=()=>{settings.sort=settings.sort==='route'?'time':'route';saveSettings();routeKey='';if(settings.sort==='route'){startGeo();route=null}render();toast(settings.sort==='route'?'Řadím podle trasy':'Řadím podle času doručení')};
-$('tabA').onclick=()=>{tab='A';render()};$('tabD').onclick=()=>{tab='D';render()};
-$('tabM').onclick=()=>{tab='M';userMoved=false;lastFit='';startGeo();freshPos();routeKey='';render();computeRoute()};
+const TORD={A:0,M:1,D:2};
+function switchTab(t){if(t===tab)return false;const dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
+  [m,w].forEach(el=>{el.classList.remove('in-l','in-r');void el.offsetWidth;el.classList.add('in-'+dir)});
+  const p=$('pill');p.classList.remove('blob');void p.offsetWidth;p.classList.add('blob');return true}
+$('tabA').onclick=()=>{switchTab('A');render()};$('tabD').onclick=()=>{switchTab('D');render()};
+$('tabM').onclick=()=>{switchTab('M');userMoved=false;lastFit='';startGeo();freshPos();routeKey='';render();computeRoute()};
 setInterval(()=>{render();
   if(settings.lateAlert===false)return;
   orders.filter(o=>o.status!=='dorucena'&&!o.lateNotified).forEach(o=>{const t=timing(o);if(t.diff!=null&&t.diff<=(settings.lateMin??5)){o.lateNotified=1;save();beep(660);
@@ -1125,7 +1312,7 @@ async function renderMap(){
     <div class="lbl2" id="geoNote" style="margin-top:-6px"></div>
     <div class="row"><a class="btn pri" href="${first?esc(navTarget(first).url):'#'}" rel="noopener">${ic('nav')}Jet na #${esc(first?first.num:'')}</a></div>`
     :`<div class="big">Počítám trasu…</div><div class="lbl2">${geo.length?'Hledám nejlepší pořadí zastávek.':'Dohledávám polohy adres.'}</div>`;
-  const fitAll=()=>{const b=L.latLngBounds([[start.lat,start.lon],...geo.map(o=>[o.lat,o.lon])]);fitting=true;map.flyToBounds(b,{paddingTopLeft:[30,30],paddingBottomRight:[60,200],maxZoom:16,duration:.5});setTimeout(()=>fitting=false,700)};fitAllNow=fitAll;
+  const fitAll=()=>{const b=L.latLngBounds([[start.lat,start.lon],...geo.map(o=>[o.lat,o.lon])]);fitting=true;map.flyToBounds(b,{paddingTopLeft:[30,140],paddingBottomRight:[70,300],maxZoom:16,duration:.5});setTimeout(()=>fitting=false,700)};fitAllNow=fitAll;
   const fk=geo.map(o=>o.id).join(';');if(fk!==lastFit){lastFit=fk;if(!userMoved)fitAll()}
   if($('mapFit'))$('mapFit').onclick=fitAll;
   updateMe();
@@ -1211,7 +1398,7 @@ const cashDone=()=>orders.filter(o=>o.status==='dorucena'&&o.pay==='hotove').red
 const czDay=t=>new Date(t).toLocaleDateString('cs-CZ',{day:'numeric',month:'long'});
 const dur=ms=>{const m=Math.max(0,Math.round(ms/60000));return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`};
 let curPage='',pageStack=[],statRange='den';
-const TTL={profil:'Profil',doruc:'Nastavení doručování',prehled:'Můj přehled',finance:'Finance',smeny:'Směny',stats:'Statistiky',nastaveni:'Nastavení',vzhled:'Vzhled',navapp:'Navigační aplikace',mode:'Navigační režim',tyden:'Začít týden od',zvuk:'Zvuk a vibrace',oznameni:'Oznámení',nazor:'Zpětná vazba',info:'Informační centrum',edit:'Upravit'};
+const TTL={profil:'Profil',doruc:'Nastavení doručování',prehled:'Můj přehled',finance:'Finance',smeny:'Směny',stats:'Statistiky',nastaveni:'Nastavení',vzhled:'Vzhled',navapp:'Navigační aplikace',mode:'Navigační režim',tyden:'Začít týden od',zvuk:'Zvuk a vibrace',oznameni:'Oznámení',uceni:'Učení čtečky',nazor:'Zpětná vazba',info:'Informační centrum',edit:'Upravit'};
 function openPage(p,arg){
   if(curPage&&$('page').classList.contains('on'))pageStack.push([curPage,pageArg]);
   showPage(p,arg);
@@ -1228,7 +1415,7 @@ function closePage(){
 }
 $('pBack').onclick=closePage;
 $('page').addEventListener('scroll',()=>$('page').classList.toggle('scrolled',$('page').scrollTop>60));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('fb').classList.contains('on'))closeFb();else if($('page').classList.contains('on'))closePage();else closeDrawer()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('wn').classList.contains('on'))closeNews();else if($('fb').classList.contains('on'))closeFb();else if($('page').classList.contains('on'))closePage();else closeDrawer()}});
 const done=()=>orders.filter(o=>o.status==='dorucena');
 const chev=`<svg class="i chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>`;
 const row=(go,label,val,sub)=>`<button class="srow" ${go}><span class="t">${label}${sub?`<small>${sub}</small>`:''}</span>${val!=null?`<span class="val">${val}</span>`:''}${chev}</button>`;
@@ -1300,11 +1487,29 @@ const PAGES={
     ${row('data-go="zvuk"','Zvuk a vibrace',SNDN[settings.soundType||(settings.sound===false?'off':'short')])}
     <h2 class="h2">Komunikace</h2>
     ${row('data-go="oznameni"','Oznámení')}
+    ${row('data-go="uceni"','Učení čtečky',(()=>{const s=learnStats();return s.acc!=null?s.acc+' %':'—'})())}
     ${row('data-go="nazor"','Pošli svůj názor')}
     <h2 class="h2">Účet</h2>
     ${row('data-go="profil"','Profil',esc(settings.name||''))}
     <button class="srow" id="wipe"><span class="t" style="color:var(--red-ink)">Smazat všechna data appky<small>Objednávky, směny i nastavení v tomhle telefonu</small></span></button>
     <p class="note2" style="margin-top:22px">Verze appky: ${APP_VERSION}</p>`,
+  uceni:()=>{const s=learnStats(),FL={street:'Ulice',city:'Obec',name:'Jméno',phone:'Telefon',collect:'Částka',total:'Cena',pay:'Platba',num:'Číslo',deliverAt:'Čas',note:'Poznámka',items:'Položky'};
+    const top=Object.entries(s.fc).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    const toks=Object.entries(learn.tok).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
+    const last=learn.log.slice(-20),acc20=last.length?Math.round(last.filter(x=>!x.fixed).length/last.length*100):null;
+    return `<h1 class="h1">Učení čtečky</h1>
+    <p class="lead" style="font-size:16px;color:var(--muted)">Když po vyfocení něco opravíš, appka si to zapamatuje a příště to přečte správně. Pamatuje si i stálé zákazníky podle telefonu. Vše zůstává jen v telefonu.</p>
+    <div class="panel" style="margin-top:14px"><div class="cap">Přesnost čtení</div><div class="money">${s.acc!=null?s.acc+' %':'—'}</div>
+      <div class="kv"><span>Přečtených účtenek</span><b>${s.n}</b></div>
+      <div class="kv"><span>Bez jediné opravy</span><b>${s.ok}${acc20!=null?` (posledních ${last.length}: ${acc20} %)`:''}</b></div>
+      <div class="kv"><span>Naučené opravy</span><b>${s.tok+s.fld}</b></div>
+      <div class="kv"><span>Stálí zákazníci</span><b>${s.cust}</b></div></div>
+    ${top.length?`<h2 class="h2" style="font-size:22px">Nejčastěji opravuješ</h2>${top.map(([f,c])=>`<div class="kv2"><span>${FL[f]||f}</span><b>${c}×</b></div>`).join('')}`:''}
+    ${toks.length?`<h2 class="h2" style="font-size:22px">Naučená slova</h2>${toks.map(([a,v])=>`<div class="kv2"><span style="color:var(--muted);text-decoration:line-through">${esc(a)}</span><b>${esc(v.to)}</b></div>`).join('')}`:''}
+    <h2 class="h2" style="font-size:22px">Nastavení</h2>
+    <div class="srow"><span class="t">Učit se z oprav<small>Vypni, když chceš čtečku bez úprav</small></span><button class="sw ${!settings.learnOff?'on':''}" data-t="learnOn" role="switch" aria-checked="${!settings.learnOff}" aria-label="Učit se z oprav"></button></div>
+    <button class="srow" id="lExport">${ic('chat')}<span class="t">Poslat data o čtení vývojáři<small>Pomůže vylepšit čtečku pro všechny účtenky Speedla – bez jmen a telefonů</small></span>${chev}</button>
+    <button class="srow" id="lReset"><span class="t" style="color:var(--red-ink)">Zapomenout vše naučené</span></button>`},
   mode:()=>`<h1 class="h1">Navigační režim</h1>
     ${['car','bike','foot'].map(v=>`<button class="srow ck" data-md="${v}">${ic({car:'car',bike:'bike',foot:'walk'}[v])}<span class="t">${MODEN[v]}</span>${MODE()===v?ic('check'):''}</button>`).join('')}
     <p class="note2" style="margin-top:16px">Podle režimu se počítá pořadí zastávek, čas příjezdu i trasa v navigaci.${settings.navApp==='waze'&&MODE()!=='car'?' Waze umí jen auto.':''}</p>`,
@@ -1361,6 +1566,16 @@ const BIND={
       if(r){setPizzeria(r.lat,r.lon,'auto');showPage('doruc');toast('Pizzerie podle adresy')}else toast('Adresu se nepodařilo najít')}},nastaveni:()=>{bindRows();
     let armed=false;$('wipe').onclick=()=>{if(!armed){armed=true;$('wipe').querySelector('.t').firstChild.textContent='Klepni znovu – smaže úplně vše';return}
       try{Object.keys(localStorage).filter(k=>k.startsWith('martini.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}},
+  uceni:()=>{
+    $('pBody').querySelector('[data-t=learnOn]').onclick=()=>{settings.learnOff=!settings.learnOff;saveSettings();showPage('uceni')};
+    $('lExport').onclick=async()=>{
+      const anon={v:APP_VERSION,stats:learnStats(),log:learn.log.map(x=>({fixed:x.fixed,total:x.total,f:x.f})),tok:learn.tok,
+        fld:Object.fromEntries(Object.entries(learn.fld).filter(([k])=>!k.startsWith('name|')))};
+      const txt=JSON.stringify(anon);let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+      if(settings.fbEmail)location.href=`mailto:${encodeURIComponent(settings.fbEmail)}?subject=${encodeURIComponent('Martini – data o čtení účtenek')}&body=${encodeURIComponent(txt.slice(0,6000))}`;
+      toast(ok?'Zkopírováno – vlož to do chatu s Claudem':'Nastav e-mail v Pošli svůj názor')};
+    let armed=false;$('lReset').onclick=()=>{if(!armed){armed=true;$('lReset').querySelector('.t').textContent='Klepni znovu – smaže naučené i zákazníky';return}
+      learn={tok:{},fld:{},cust:{},log:[]};saveLearn();showPage('uceni');toast('Naučené smazáno')}},
   mode:()=>{$('pBody').querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{settings.mode=b.dataset.md;saveSettings();matCache.clear();geoCache2.clear();routeKey='';route=null;showPage('mode');toast('Režim: '+MODEN[settings.mode])})},
   tyden:()=>{$('pBody').querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{settings.weekStart=+b.dataset.wd;saveSettings();showPage('tyden')})},
   zvuk:()=>{bindRows();$('pBody').querySelectorAll('[data-snd]').forEach(b=>b.onclick=()=>{settings.soundType=b.dataset.snd;settings.sound=b.dataset.snd!=='off';saveSettings();showPage('zvuk');if(b.dataset.snd!=='off')beep(988)})},
@@ -1457,6 +1672,19 @@ $('fbSend').onclick=()=>{
   if(settings.fbEmail){const body=`Hodnocení: ${'★'.repeat(fbRate)}${'☆'.repeat(5-fbRate)} (${fbRate}/5)\n\n${c}\n\nVerze ${APP_VERSION}`;
     setTimeout(()=>{location.href=`mailto:${encodeURIComponent(settings.fbEmail)}?subject=${encodeURIComponent('Martini rozvoz – hodnocení appky')}&body=${encodeURIComponent(body)}`},300)}
 };
+function openNews(){
+  const S=NEWS_SLIDES;$('wnS').innerHTML=S.map(([i,t,d])=>`<div class="sl"><div class="art glass">${ic(i)}</div><h2>${t}</h2><p>${d}</p></div>`).join('');
+  $('wnD').innerHTML=S.map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('');$('wnNext').textContent='Pokračovat';
+  $('wn').classList.add('on');$('wnS').scrollLeft=0;
+}
+function closeNews(){$('wn').classList.remove('on');settings.seenNews=NEWS_V;saveSettings()}
+const wnIdx=()=>Math.round($('wnS').scrollLeft/$('wnS').clientWidth);
+$('wnS').addEventListener('scroll',()=>{const k=wnIdx();[...$('wnD').children].forEach((d,j)=>d.classList.toggle('on',j===k));$('wnNext').textContent=k>=NEWS_SLIDES.length-1?'Začít':'Pokračovat'});
+$('wnNext').onclick=()=>{const k=wnIdx();if(k>=NEWS_SLIDES.length-1)closeNews();else $('wnS').scrollTo({left:(k+1)*$('wnS').clientWidth,behavior:'smooth'})};
+$('wnX').onclick=closeNews;
+function maybeNews(){if(settings.news===false||settings.seenNews===NEWS_V)return false;
+  if(!orders.length&&!settings.shiftStart&&!settings.seenNews){settings.seenNews=NEWS_V;saveSettings();return false} // úplně nová instalace
+  setTimeout(openNews,700);return true}
 function maybeFb(){if(settings.dailyFb===false)return;let last='';try{last=localStorage.getItem(FBKEY+'.last')||''}catch(e){}if(last!==new Date().toDateString())setTimeout(()=>{if(!document.querySelector('.sheet.on'))openFb()},1200)}
 
 // převzetí dat ze staré verze
@@ -1464,15 +1692,15 @@ try{if(!orders.length){const old=JSON.parse(localStorage.getItem('martini.orders
 if(!settings.shiftStart){const a=orders.filter(o=>o.status!=='dorucena'||o.done);if(a.length){settings.shiftStart=Math.min(...a.map(o=>o.created||Date.now()));saveSettings()}}
 if(settings.piz){PIZZERIA.lat=settings.piz.lat;PIZZERIA.lon=settings.piz.lon}
 render();
-maybeFb();
+if(!maybeNews())maybeFb();
 (async()=>{if(settings.piz&&settings.piz.src!=='auto0')return;
   const o={street:PIZ_ADDR,city:'Dobříš'};let r=await ruianGeocode(o);
   if(!r){const n=await geoFetch(PIZ_ADDR+', Dobříš');if(n)r=n}
   if(r&&!(settings.piz&&settings.piz.src==='manual'))setPizzeria(r.lat,r.lon,'auto')})();
-try{const u=sessionStorage.getItem('martini.updated');if(u){sessionStorage.removeItem('martini.updated');setTimeout(()=>toast(settings.news!==false?'Aktualizováno: '+NEWS:'Appka aktualizována'),400)}}catch(e){}
+try{const u=sessionStorage.getItem('martini.updated');if(u){sessionStorage.removeItem('martini.updated');setTimeout(()=>{if(!$('wn').classList.contains('on'))toast('Appka aktualizována')},900)}}catch(e){}
 setTimeout(startGeo,1500);
 (async()=>{for(const o of orders.filter(o=>o.street&&!o.lat&&o.status!=='dorucena')){await geocode(o);await new Promise(r=>setTimeout(r,1100))}})();
-window.__app={parseReceipt,prepImage,get map(){return map},setPos(p){myPos=p;updateMe();render()}};
+window.__app={parseReceipt,prepImage,setOcr(f){ocrOverride=f},get map(){return map},setPos(p){myPos=p;updateMe();render()}};
 }
 </script>
 </body>
