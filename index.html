@@ -151,7 +151,9 @@ a.dr{color:var(--ink)}
 .mapcard{z-index:1000}
 #map{position:absolute;inset:0}
 .leaflet-container{background:var(--card2);font:inherit}
-:root:not([data-theme=light]) #map:not(.esri) .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.82) contrast(.9) saturate(.35)}
+:root:not([data-theme=light]) #map.mapy .leaflet-tile-pane{filter:brightness(.78) contrast(1.05) saturate(.85)}
+.mapylogo img{height:24px;display:block;filter:drop-shadow(0 1px 1px rgba(255,255,255,.8))}
+:root:not([data-theme=light]) #map:not(.esri):not(.mapy) .leaflet-tile-pane{filter:invert(1) hue-rotate(185deg) brightness(.82) contrast(.9) saturate(.35)}
 .leaflet-control-attribution{background:rgba(11,14,23,.7)!important;color:#8E93AB!important;font-size:10px}
 .leaflet-control-attribution a{color:#B5B9CC!important}
 .leaflet-bar a{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
@@ -383,17 +385,40 @@ body.mapmode .logo{display:none}
 .cd i{font-style:normal;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
 .cd.neg i{background:#fff;color:var(--red-deep);border-radius:7px;padding:1px 6px 0;font-size:17px;margin-top:2px}
 /* animace: přepnutí záložek, kapsle, změna stavu */
-@keyframes inR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
-@keyframes inL{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
-main.in-r{animation:inR .38s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL .38s cubic-bezier(.32,.72,0,1)}
-#mapWrap.in-r,#mapWrap.in-l{animation:mapIn .35s ease}
+@keyframes inR{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL .24s cubic-bezier(.32,.72,0,1)}
+#mapWrap.in-r,#mapWrap.in-l{animation:mapIn .22s ease}
 @keyframes mapIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
 @keyframes blob{0%{scale:1 1}30%{scale:1.16 .86}60%{scale:.96 1.05}100%{scale:1 1}}
 .dock .pill.blob{animation:blob .5s cubic-bezier(.32,.72,0,1)}
 @keyframes pop{0%{transform:scale(.96);filter:brightness(1.15)}55%{transform:scale(1.015)}100%{transform:none;filter:none}}
-.card.pop{animation:pop .5s cubic-bezier(.32,.72,0,1)}
+.card.pop{animation:pop .34s cubic-bezier(.32,.72,0,1)}
 .card.pop .strip{animation:stripIn .6s ease}
 @keyframes stripIn{from{filter:brightness(1.35) saturate(.7)}to{filter:none}}
+.dock{overflow:visible}
+.lens{position:absolute;left:0;top:0;height:calc(100% + 20px);border-radius:999px;z-index:3;pointer-events:none;overflow:hidden;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38) 50%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(6px) saturate(1.6) brightness(1.05);backdrop-filter:blur(6px) saturate(1.6) brightness(1.05);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,1),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),
+    inset 0 0 6px rgba(255,255,255,.55),inset 0 -8px 14px -10px rgba(0,0,0,.10),
+    0 0 0 .5px rgba(0,0,0,.06),0 8px 22px rgba(20,22,40,.14),0 1px 3px rgba(20,22,40,.10);
+  transition:opacity .1s ease}
+.lens::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:radial-gradient(60% 40% at 30% 12%,rgba(255,255,255,.7),transparent 70%)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 75%,rgba(255,255,255,.25))}
+.lens canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.dock.lifted .lens{opacity:1}
+.dock.lifted .pill{opacity:0;transition:opacity .08s}
+.dock .pill{transition:transform .26s cubic-bezier(.34,1.4,.5,1),width .26s cubic-bezier(.34,1.4,.5,1),scale .14s,opacity .14s}
+:root:not([data-theme=light]) .lens{background:linear-gradient(180deg,rgba(70,76,100,.6),rgba(45,50,68,.5) 50%,rgba(60,66,88,.55));
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 0 6px rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.4)}
+:root:not([data-theme=light]) .lens::before{background:radial-gradient(60% 40% at 30% 12%,rgba(255,255,255,.18),transparent 70%)}
+:root:not([data-theme=light]) .lens::after{background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 30%)}
+.histTip{display:flex;gap:10px;align-items:flex-start;background:var(--soft,rgba(118,118,128,.12));border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.35;color:var(--ink)}
+.histTip svg{width:20px;height:20px;flex:none;color:var(--red-ink);margin-top:1px}
+.steps{margin:12px 0 6px;padding-left:22px;font-size:16px;line-height:1.45}.steps li{margin:6px 0}.steps a{color:var(--red-ink);font-weight:600}
 /* hodnocení */
 .fb{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .4s var(--ease),visibility 0s .4s;visibility:hidden}
 .fb.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
@@ -455,6 +480,7 @@ main.in-r{animation:inR .38s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 </header>
 <input type="file" id="inCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="inGal" accept="image/*" hidden>
+<input type="file" id="inHist" accept="image/*" multiple hidden>
 <nav class="tabs"><button id="btnRoute" class="route glass" aria-pressed="false" title="Seřadit podle trasy"></button><div class="sum glass" id="sum"></div></nav>
 <nav class="dock glass" id="dock" aria-label="Sekce"><span class="pill" id="pill"></span>
   <button id="tabA" class="tb on"></button><button id="tabM" class="tb"></button><button id="tabD" class="tb"></button></nav>
@@ -494,7 +520,7 @@ main.in-r{animation:inR .38s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-07.3';
+const APP_VERSION='2026-12-07.8';
 const NEWS='učení čtečky a nový vzhled';
 const NEWS_V='2026-12-07.2';
 const NEWS_SLIDES=[
@@ -870,7 +896,8 @@ function openSheet(title,html,ok,okFn){
   onOk=okFn;$('ov').classList.add('on');$('sheet').classList.add('on');$('shBody').scrollTop=0;
 }
 function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on');onOk=null}
-$('shCancel').onclick=closeSheet;$('ov').onclick=closeSheet;$('shOk').onclick=()=>onOk&&onOk();
+let curHist=null;const cancelSheet=()=>{closeSheet();if(curHist){const h=curHist;h.going=false;h.next()}};
+$('shCancel').onclick=cancelSheet;$('ov').onclick=cancelSheet;$('shOk').onclick=()=>onOk&&onOk();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet()});
 let toastT,undoFn;
 function toast(msg,undo){
@@ -908,8 +935,13 @@ function readForm(o){
   o.phone=$('fPhone').value.trim();o.name=$('fName').value.trim();o.collect=num($('fCollect').value);o.total=num($('fTotal').value);
   o.note=$('fNote').value.trim();o.items=itemsFromLines($('fItems').value.split('\n').map(l=>l.trim()).filter(Boolean));return o;
 }
-function editOrder(o,isNew,warn,info){
+function editOrder(o,isNew,warn,info,hist){
   const d=JSON.parse(JSON.stringify(o));
+  if(hist){
+    openSheet(`Stará účtenka ${hist.i}/${hist.n}`,`<p class="histTip">${ic('spark')}<span>Oprav, co je přečtené špatně, a dej <b>Naučit</b>. Do objednávek se nepřidá.</span></p>`+formHtml(d,warn,info)+`<button type="button" class="btn" id="hSkip" style="width:100%;margin-top:14px">Přeskočit tuhle účtenku</button>`,hist.i<hist.n?'Naučit a další':'Naučit',()=>{
+      readForm(d);const f=d.ocr?learnFrom(d.ocr,d):0;hist.fixed+=f;hist.done++;closeSheet();hist.next()});
+    bindForm(d);$('hSkip').onclick=()=>{closeSheet();hist.next()};return;
+  }
   openSheet(isNew?'Nová objednávka':'Upravit objednávku',formHtml(d,warn,info),isNew?'Přidat':'Uložit',()=>{
     readForm(d);
     if(!d.street&&!d.phone){$('fStreet').style.borderColor='var(--red)';$('fStreet').focus();toast('Doplň adresu nebo telefon');return}
@@ -926,9 +958,9 @@ const nextNum=()=>orders.reduce((m,o)=>Math.max(m,parseInt(o.num)||0),0)+1;
 
 /* ================= focení ================= */
 let busy=false;
-async function handleFile(file){
+async function handleFile(file,hist){
   if(!file||busy)return;busy=true;const o=blank();
-  openSheet('Čtu účtenku',`<div id="scanPrev"></div><div class="prog"><i id="pb"></i></div><p class="status" id="ps">Připravuji fotku…</p>`,'',null);
+  openSheet(hist?`Čtu účtenku ${hist.i}/${hist.n}`:'Čtu účtenku',`<div id="scanPrev"></div><div class="prog"><i id="pb"></i></div><p class="status" id="ps">Připravuji fotku…</p>`,'',null);
   try{
     const first=await prepImage(file,'crop');o.photo=first.thumb;
     $('scanPrev').innerHTML=`<img class="prev" src="${first.thumb}" alt="Fotka účtenky">`;
@@ -949,6 +981,8 @@ async function handleFile(file){
     o.raw=best.text;Object.assign(o,best.parsed);
     const learned=applyLearned(o),FN={street:'ulici',city:'obec',name:'jméno'};
     o.ocr=JSON.parse(JSON.stringify(Object.fromEntries([...LF,'items'].map(k=>[k,o[k]]))));
+    if(hist&&!hist.going)return;
+    if(hist){editOrder(o,true,'',[o.known?`Známý zákazník (${o.known}×)`:'',best.tok?`Opraveno ${best.tok} ${best.tok===1?'slovo':best.tok<5?'slova':'slov'} podle naučených chyb`:''].filter(Boolean).join('. '),hist);return}
     if(!o.lat)geocode(o);
     const dup=o.num&&orders.find(x=>x.num===o.num&&x.status!=='dorucena');
     const miss=['street','phone','collect'].filter(k=>!o[k]).map(k=>({street:'adresu',phone:'telefon',collect:'částku'}[k]));
@@ -957,12 +991,19 @@ async function handleFile(file){
       learned.hits.length?'Opravil jsem '+learned.hits.map(f=>FN[f]).join(', ')+' podle tvých dřívějších oprav':'',
       best.tok?`Opraveno ${best.tok} ${best.tok===1?'slovo':best.tok<5?'slova':'slov'} podle naučených chyb`:''].filter(Boolean).join('. '));
   }catch(err){
+    if(hist){toast('Účtenku '+hist.i+' se nepodařilo přečíst');busy=false;hist.next();return}
     o.num=String(nextNum());editOrder(o,true,`Účtenku se nepodařilo přečíst: ${errText(err)}. Doplň údaje ručně.`);
   }finally{busy=false}
 }
 $('btnCam').onclick=()=>$('inCam').click();
 $('inCam').onchange=e=>{handleFile(e.target.files[0]);e.target.value=''};
 $('inGal').onchange=e=>{handleFile(e.target.files[0]);e.target.value=''};
+// hromadné učení ze starých účtenek
+$('inHist').onchange=e=>{const files=[...e.target.files];e.target.value='';if(!files.length)return;
+  const hist={i:0,n:files.length,done:0,fixed:0,next(){
+    if(this.i>=this.n||!this.going){curHist=null;const msg=this.done?`Hotovo: ${this.done} ${this.done===1?'účtenka':this.done<5?'účtenky':'účtenek'}, naučeno z ${this.fixed} oprav`:'Nic se nenaučilo';setTimeout(()=>toast(msg),300);if($('page').classList.contains('on')&&$('pTtl').textContent==='Učení čtečky')showPage('uceni');return}
+    const f=files[this.i++];setTimeout(()=>handleFile(f,this),350)},going:true};
+  curHist=hist;hist.next()};
 $('btnAdd').onclick=()=>openSheet('Přidat objednávku',`<div class="btns" style="padding:14px 0">
   <button class="btn pri" data-add="cam">${ic('cam')}Vyfotit účtenku</button>
   <button class="btn" data-add="gal">${ic('img')}Vybrat fotku z galerie</button>
@@ -1221,10 +1262,98 @@ function render(){
   if(tab==='M')renderMap();
 }
 $('btnRoute').onclick=()=>{settings.sort=settings.sort==='route'?'time':'route';saveSettings();routeKey='';if(settings.sort==='route'){startGeo();route=null}render();toast(settings.sort==='route'?'Řadím podle trasy':'Řadím podle času doručení')};
+
+/* ---------- Liquid Glass čočka v liště (jako iOS) ---------- */
+function hvSpring({from,to,velocity=0,response=.35,damping=1,onUpdate,onDone}){
+  const w=2*Math.PI/response,z=Math.min(damping,1),d0=from-to,wd=w*Math.sqrt(Math.max(1-z*z,0));
+  const at=t=>z>=1?Math.exp(-w*t)*(d0+(velocity+w*d0)*t):Math.exp(-z*w*t)*(d0*Math.cos(wd*t)+((velocity+z*w*d0)/wd)*Math.sin(wd*t));
+  const st=performance.now();let id,x=from,v=velocity;
+  const step=now=>{const t=Math.max(0,(now-st)/1000),d=at(t);v=(at(t+.001)-d)/.001;x=to+d;onUpdate(x,v);
+    if(Math.abs(d)<.5&&Math.abs(v)<4){onUpdate(to,0);onDone&&onDone();return}id=requestAnimationFrame(step)};
+  id=requestAnimationFrame(step);return {stop(){cancelAnimationFrame(id);return {x,v}}};
+}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+/* čočka = kapka vody: obsah lišty se pod ní zvětší a na okraji láme světlo (počítá se po pixelech, funguje i v Safari) */
+const lens=document.createElement('div');lens.className='lens';lens.setAttribute('aria-hidden','true');
+const lcv=document.createElement('canvas');lens.appendChild(lcv);$('dock').appendChild(lens);
+const LD=Math.min(3,devicePixelRatio||1),SR=LD*1.35,MAG=1.22,RIM=15,BEND=9;
+let lensX=0,lensY=0,lensAnim=null,lensDrop=0,dragTab=null,noLensOnce=false,eatClick=-1e9,popT=0;
+let srcCv=document.createElement('canvas'),srcPx=null,srcW=0,srcH=0,srcKey='';
+const iconImg={};
+function iconImage(name,col){const k=name+col;if(iconImg[k])return iconImg[k];
+  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${P[name]}</svg>`);
+  iconImg[k]=new Promise(r=>{im.onload=()=>r(im);im.onerror=()=>r(null)});return iconImg[k]}
+const TICON={A:'list',M:'map',D:'checkc'};
+async function lensSource(){
+  const d=$('dock'),W=d.clientWidth,H=d.clientHeight,dr=d.getBoundingClientRect(),cs=getComputedStyle(document.documentElement);
+  const red=cs.getPropertyValue('--red-ink').trim()||'#C7321F',redB=cs.getPropertyValue('--red').trim()||'#E8402B';
+  const key=[W,H,red,...['A','M','D'].map(t=>$('tab'+t).textContent)].join('|');if(key===srcKey&&srcPx)return;
+  const imgs=await Promise.all(['A','M','D'].map(t=>iconImage(TICON[t],red)));
+  srcCv.width=Math.round(W*SR);srcCv.height=Math.round(H*SR);const c=srcCv.getContext('2d',{willReadFrequently:true});c.setTransform(SR,0,0,SR,0,0);c.clearRect(0,0,W,H);
+  const ox=dr.left+d.clientLeft,oy=dr.top+d.clientTop,R=e=>{const r=e.getBoundingClientRect();return {x:r.left-ox,y:r.top-oy,w:r.width,h:r.height}};
+  ['A','M','D'].forEach((t,i)=>{const b=$('tab'+t),sv=b.querySelector('svg'),tl=b.querySelector('.tl'),bd=b.querySelector('.bd');
+    if(sv&&imgs[i]){const r=R(sv);c.drawImage(imgs[i],r.x,r.y,r.w,r.h)}
+    if(tl){const r=R(tl);c.fillStyle=red;c.font='700 12px "Fira Sans",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(tl.textContent,r.x+r.w/2,r.y+r.h/2+.5)}
+    if(bd){const r=R(bd);c.fillStyle=redB;c.beginPath();c.roundRect?c.roundRect(r.x,r.y,r.w,r.h,r.h/2):c.rect(r.x,r.y,r.w,r.h);c.fill();c.fillStyle='#fff';c.font='800 11px "Fira Sans",system-ui,sans-serif';c.fillText(bd.textContent,r.x+r.w/2,r.y+r.h/2+.5)}});
+  srcW=srcCv.width;srcH=srcCv.height;srcPx=c.getImageData(0,0,srcW,srcH).data;srcKey=key;
+}
+let lmap=null,lmapK='';
+function lensMap(lw,lh,ow,oh){const k=ow+'x'+oh;if(lmapK===k)return lmap;
+  const a=lw/2-lh/2,Rr=lh/2,n=ow*oh,m={idx:[],ox:new Float32Array(n*3),oy:new Float32Array(n*3)};let q=0;
+  for(let j=0;j<oh;j++){const dy=j/LD-lh/2;for(let i=0;i<ow;i++){const dx=i/LD-lw/2,qx=Math.max(Math.abs(dx)-a,0),dist=Math.hypot(qx,dy),edge=Rr-dist;if(edge<=0)continue;
+    const t=Math.min(edge/RIM,1),bend=(1-t)*(1-t)*BEND,nx=dist?Math.sign(dx)*qx/dist:0,ny=dist?dy/dist:0;
+    m.idx.push((i+j*ow)*4);[1.03,1,.97].forEach((c,ch)=>{m.ox[q*3+ch]=dx/MAG+nx*bend*c;m.oy[q*3+ch]=dy/MAG+ny*bend*c});q++}}
+  m.n=q;lmap=m;lmapK=k;return m}
+let limg=null;
+function lensPaint(){
+  if(!srcPx)return;const lw=lens.offsetWidth,lh=lens.offsetHeight,ow=Math.round(lw*LD),oh=Math.round(lh*LD);
+  if(lcv.width!==ow||lcv.height!==oh){lcv.width=ow;lcv.height=oh;limg=null}
+  const c=lcv.getContext('2d');if(!limg)limg=c.createImageData(ow,oh);const o=limg.data;o.fill(0);
+  const m=lensMap(lw,lh,ow,oh),cx=lensX*SR,cy=lensY*SR,W=srcW,Hh=srcH,px=srcPx,ox=m.ox,oy=m.oy,idx=m.idx;
+  for(let q=0;q<m.n;q++){let al=0,r=0,g=0,b=0;
+    for(let ch=0;ch<3;ch++){const ix=(cx+ox[q*3+ch]*SR)|0,iy=(cy+oy[q*3+ch]*SR)|0;if(ix<0||iy<0||ix>=W||iy>=Hh)continue;const s=(iy*W+ix)*4,A=px[s+3];if(!A)continue;
+      if(ch===0)r=px[s]*A;else if(ch===1)g=px[s+1]*A;else b=px[s+2]*A;if(A>al)al=A}
+    if(!al)continue;const k=idx[q];o[k]=r/al;o[k+1]=g/al;o[k+2]=b/al;o[k+3]=al}
+  c.putImageData(limg,0,0);
+}
+const tabX=t=>{const b=$('tab'+t);return b.offsetLeft+b.offsetWidth/2};
+function lensSync(cx,v=0){
+  const d=$('dock'),W=d.clientWidth,H=d.clientHeight,lw=lens.offsetWidth,lh=lens.offsetHeight;
+  cx=Math.max(lw/2-3,Math.min(W-lw/2+3,cx));lensX=cx;lensY=H/2;
+  const p=Math.min(1,(performance.now()-popT)/150),pop=.78+.22*(1-Math.pow(1-p,3)),st=Math.min(.24,Math.abs(v)/3000);
+  lens.style.transform=`translate(${cx-lw/2}px,${(H-lh)/2}px)`;lens.style.scale=`${pop*(1+st)} ${pop*(1-st*.5)}`;
+  lensPaint();
+}
+function lensUp(){clearTimeout(lensDrop);lens.style.width=($('tabA').offsetWidth+20)+'px';
+  if(!$('dock').classList.contains('lifted')){popT=performance.now();$('dock').classList.add('lifted')}
+  lensSource().then(()=>lensPaint())}
+function lensDown(){lensDrop=setTimeout(()=>{$('dock').classList.remove('lifted');lens.style.scale=''},20)}
+function lensGo(t,velocity=0){
+  if(noLensOnce){noLensOnce=false;return}
+  if(RM.matches)return;
+  const from=lensAnim?lensAnim.stop().x:($('dock').classList.contains('lifted')?lensX:tabX(dragTab||'A'));
+  lensUp();lensSync(from);
+  lensAnim=hvSpring({from,to:tabX(t),velocity,response:.26,damping:.72,onUpdate:lensSync,onDone:()=>{lensAnim=null;lensDown()}});
+}
+// tažení prstem po liště
+(()=>{const d=$('dock');let sx=0,on=false,drag=false,hist=[];
+  const vel=()=>{const a=hist[0],b=hist[hist.length-1];return b[1]>a[1]?(b[0]-a[0])/((b[1]-a[1])/1000):0};
+  d.addEventListener('pointerdown',e=>{if(!e.target.closest('.tb')||RM.matches)return;on=true;drag=false;sx=e.clientX;hist=[[e.clientX,performance.now()]];dragTab=tab;lensSource()});
+  d.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx;
+    if(!drag&&Math.abs(dx)>8){drag=true;try{d.setPointerCapture(e.pointerId)}catch(_){}if(lensAnim){lensAnim.stop();lensAnim=null}lensUp();$('pill').classList.remove('squish')}
+    if(!drag)return;hist.push([e.clientX,performance.now()]);if(hist.length>5)hist.shift();
+    lensSync(e.clientX-d.getBoundingClientRect().left-d.clientLeft,vel())});
+  const end=e=>{if(!on)return;on=false;if(!drag)return;drag=false;eatClick=performance.now();
+    const v=vel(),proj=lensX+v*.1,t=['A','M','D'].reduce((best,k)=>Math.abs(tabX(k)-proj)<Math.abs(tabX(best)-proj)?k:best,'A');
+    lensAnim=hvSpring({from:lensX,to:tabX(t),velocity:v,response:.26,damping:.7,onUpdate:lensSync,onDone:()=>{lensAnim=null;lensDown()}});
+    if(t!==tab){noLensOnce=true;$('tab'+t).onclick()}};
+  d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
+  d.addEventListener('click',e=>{if(performance.now()-eatClick<350){e.stopPropagation();e.preventDefault()}},true);
+})();
 const TORD={A:0,M:1,D:2};
-function switchTab(t){if(t===tab)return false;const dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
+function switchTab(t){if(t===tab)return false;if(!lensAnim&&!$('dock').classList.contains('lifted'))dragTab=tab;const dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
   [m,w].forEach(el=>{el.classList.remove('in-l','in-r');void el.offsetWidth;el.classList.add('in-'+dir)});
-  const p=$('pill');p.classList.remove('blob');void p.offsetWidth;p.classList.add('blob');return true}
+  lensGo(t);return true}
 $('tabA').onclick=()=>{switchTab('A');render()};$('tabD').onclick=()=>{switchTab('D');render()};
 $('tabM').onclick=()=>{switchTab('M');userMoved=false;lastFit='';startGeo();freshPos();routeKey='';render();computeRoute()};
 setInterval(()=>{render();
@@ -1234,6 +1363,28 @@ setInterval(()=>{render();
     notify(msg,[o.street,o.city].filter(Boolean).join(', ')+(o.pay==='hotove'&&o.collect?` · vybrat ${kc(o.collect)}`:''),'late-'+o.id)}})},30000);
 
 /* ================= mapa s trasou ================= */
+/* mapový podklad: Mapy.com (s klíčem) nebo OpenStreetMap; když nic nejde, záložní Esri */
+let baseLayers=[],mapyLogo=null;
+const BASEN={mapy:'Mapy.com',osm:'OpenStreetMap'};
+const baseWant=()=>settings.base==='osm'||!settings.mapyKey?'osm':'mapy';
+function setBase(){
+  if(!map)return;baseLayers.forEach(l=>map.removeLayer(l));baseLayers=[];if(mapyLogo){map.removeControl(mapyLogo);mapyLogo=null}
+  const el=$('map');el.classList.remove('esri','mapy');
+  const esri=()=>{baseLayers.forEach(l=>map.removeLayer(l));baseLayers=[
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'© Esri, OpenStreetMap'}).addTo(map),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(map)];el.classList.add('esri')};
+  const osm=()=>{const l=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);baseLayers=[l];
+    let e=0;l.on('tileerror',()=>{if(++e===6)esri()})};
+  if(baseWant()==='mapy'){
+    const ret=L.Browser.retina?'@2x':'';
+    const l=L.tileLayer(`https://api.mapy.com/v1/maptiles/basic/256${ret}/{z}/{x}/{y}?lang=cs&apikey=${encodeURIComponent(settings.mapyKey)}`,{minZoom:0,maxZoom:19,
+      attribution:'<a href="https://api.mapy.com/copyright" target="_blank" rel="noopener">© Seznam.cz a.s. a další</a>'}).addTo(map);baseLayers=[l];el.classList.add('mapy');
+    const Logo=L.Control.extend({options:{position:'bottomleft'},onAdd(){const d=L.DomUtil.create('div','mapylogo');
+      d.innerHTML='<a href="https://mapy.com/" target="_blank" rel="noopener"><img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com" onerror="this.onerror=null;this.src=\'https://api.mapy.cz/img/api/logo.svg\'"></a>';L.DomEvent.disableClickPropagation(d);return d}});
+    mapyLogo=new Logo().addTo(map);
+    let e=0,ok=0;l.on('tileload',()=>ok++);l.on('tileerror',()=>{if(++e===4&&!ok){toast('Mapy.com nejdou – zkontroluj API klíč. Beru OpenStreetMap.');setBase.fallback=1;map.removeLayer(l);map.removeControl(mapyLogo);mapyLogo=null;el.classList.remove('mapy');osm()}});
+  }else osm();
+}
 let map=null,mapLayers=null,meMarker=null,lastFit='',userMoved=false,fitting=false,fitAllNow=null;
 const geoCache2=new Map();
 async function routeLine(pts){ // geometrie trasy po silnicích (OSRM), jinak rovné čáry
@@ -1280,12 +1431,7 @@ async function renderMap(){
         if(z==='all'){userMoved=false;fitAllNow&&fitAllNow()}};
       return d}});
     new Ctl().addTo(map);
-    // podklad OpenStreetMap (zdarma, bez klíče), ztmavený filtrem; když nejde, záložní Esri
-    const osm=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-    let errs=0;osm.on('tileerror',()=>{if(++errs===6){map.removeLayer(osm);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,attribution:'© Esri, OpenStreetMap'}).addTo(map);
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(map);
-      $('map').classList.add('esri')}});
+    setBase();
     mapLayers=L.layerGroup().addTo(map);
   }
   setTimeout(()=>map.invalidateSize(),50);
@@ -1398,7 +1544,7 @@ const cashDone=()=>orders.filter(o=>o.status==='dorucena'&&o.pay==='hotove').red
 const czDay=t=>new Date(t).toLocaleDateString('cs-CZ',{day:'numeric',month:'long'});
 const dur=ms=>{const m=Math.max(0,Math.round(ms/60000));return m<60?`${m} min`:`${Math.floor(m/60)} h ${m%60} min`};
 let curPage='',pageStack=[],statRange='den';
-const TTL={profil:'Profil',doruc:'Nastavení doručování',prehled:'Můj přehled',finance:'Finance',smeny:'Směny',stats:'Statistiky',nastaveni:'Nastavení',vzhled:'Vzhled',navapp:'Navigační aplikace',mode:'Navigační režim',tyden:'Začít týden od',zvuk:'Zvuk a vibrace',oznameni:'Oznámení',uceni:'Učení čtečky',nazor:'Zpětná vazba',info:'Informační centrum',edit:'Upravit'};
+const TTL={profil:'Profil',doruc:'Nastavení doručování',prehled:'Můj přehled',finance:'Finance',smeny:'Směny',stats:'Statistiky',nastaveni:'Nastavení',vzhled:'Vzhled',navapp:'Navigační aplikace',mode:'Navigační režim',tyden:'Začít týden od',zvuk:'Zvuk a vibrace',oznameni:'Oznámení',uceni:'Učení čtečky',podklad:'Mapový podklad',nazor:'Zpětná vazba',info:'Informační centrum',edit:'Upravit'};
 function openPage(p,arg){
   if(curPage&&$('page').classList.contains('on'))pageStack.push([curPage,pageArg]);
   showPage(p,arg);
@@ -1437,6 +1583,7 @@ const EDIT={
   name:{label:'Celé jméno',key:'name',ph:'např. Josef Kugler',type:'text',ac:'name'},
   phone:{label:'Telefonní číslo',key:'phone',ph:'např. 731 846 021',type:'tel',ac:'tel'},
   city:{label:'Doručovací oblast',key:'city',ph:'např. Dobříš',type:'text',hint:'Doplní se k adrese, když na účtence obec chybí.'},
+  mapyKey:{label:'API klíč Mapy.com',key:'mapyKey',ph:'vlož klíč z developer.mapy.com',type:'text',hint:'Klíč najdeš na developer.mapy.com v Můj účet → Projekty a API klíče.'},
   fbEmail:{label:'E-mail pro hodnocení',key:'fbEmail',ph:'např. jan@seznam.cz',type:'email',hint:'Když je prázdné, hodnocení se jen uloží v telefonu.'}
 };
 const PAGES={
@@ -1481,6 +1628,7 @@ const PAGES={
     <h2 class="h2">Navigace</h2>
     ${row('data-go="navapp"','Navigační aplikace',NAVN[settings.navApp])}
     ${row('data-go="mode"','Navigační režim',MODEN[MODE()])}
+    ${row('data-go="podklad"','Mapový podklad',BASEN[baseWant()])}
     <h2 class="h2">Displej a zvuk</h2>
     ${row('data-go="vzhled"','Vzhled',THN[settings.theme||'light'])}
     ${row('data-go="tyden"','Začít týden od',DAYS[settings.weekStart??1])}
@@ -1508,6 +1656,7 @@ const PAGES={
     ${toks.length?`<h2 class="h2" style="font-size:22px">Naučená slova</h2>${toks.map(([a,v])=>`<div class="kv2"><span style="color:var(--muted);text-decoration:line-through">${esc(a)}</span><b>${esc(v.to)}</b></div>`).join('')}`:''}
     <h2 class="h2" style="font-size:22px">Nastavení</h2>
     <div class="srow"><span class="t">Učit se z oprav<small>Vypni, když chceš čtečku bez úprav</small></span><button class="sw ${!settings.learnOff?'on':''}" data-t="learnOn" role="switch" aria-checked="${!settings.learnOff}" aria-label="Učit se z oprav"></button></div>
+    <button class="srow" id="lHist">${ic('img')}<span class="t">Naučit ze starých účtenek<small>Vyber víc fotek najednou, projdeš je a opravíš – do objednávek se nepřidají</small></span>${chev}</button>
     <button class="srow" id="lExport">${ic('chat')}<span class="t">Poslat data o čtení vývojáři<small>Pomůže vylepšit čtečku pro všechny účtenky Speedla – bez jmen a telefonů</small></span>${chev}</button>
     <button class="srow" id="lReset"><span class="t" style="color:var(--red-ink)">Zapomenout vše naučené</span></button>`},
   mode:()=>`<h1 class="h1">Navigační režim</h1>
@@ -1549,6 +1698,17 @@ const PAGES={
     ${['auto','light','dark'].map(v=>`<button class="srow ck" data-th="${v}"><span class="t">${THN[v]==='Podle zařízení'?'Použít vzhled zařízení':THN[v]}</span>${(settings.theme||'light')===v?ic('check'):''}</button>`).join('')}
     <h2 class="h2">Animace</h2>
     <div class="srow"><span class="t">Omezit animace<small>Zakázat animace panelů a karet</small></span><button class="sw ${settings.calm?'on':''}" data-t="calm" role="switch" aria-checked="${!!settings.calm}" aria-label="Omezit animace"></button></div>`,
+  podklad:()=>`<h1 class="h1">Mapový podklad</h1><p class="lead" style="margin-bottom:10px">Jaká mapa je pod trasou v záložce Mapa.</p>
+    <button class="srow ck" data-bs="mapy"><span class="t">Mapy.com<small>${settings.mapyKey?'Klíč je nastavený':'Potřebuje bezplatný API klíč – návod dole'}</small></span>${baseWant()==='mapy'?ic('check'):''}</button>
+    <button class="srow ck" data-bs="osm"><span class="t">OpenStreetMap<small>Bez registrace</small></span>${baseWant()==='osm'?ic('check'):''}</button>
+    <h2 class="h2" style="font-size:22px">API klíč Mapy.com</h2>
+    ${row('data-e="mapyKey"','API klíč',null,settings.mapyKey?esc(settings.mapyKey.slice(0,6))+'…':'Nenastaveno')}
+    <ol class="steps">
+      <li>Otevři <a href="https://developer.mapy.com/" target="_blank" rel="noopener">developer.mapy.com</a> a přihlas se Seznam účtem.</li>
+      <li>V <b>Můj účet → Projekty a API klíče</b> vytvoř projekt (třeba „Martini rozvoz“).</li>
+      <li>Vytvoř API klíč a zkopíruj ho.</li>
+      <li>Vlož ho sem do <b>API klíč</b>. Mapa se hned přepne.</li></ol>
+    <p class="note2">Zdarma je 250 000 dlaždic měsíčně – na rozvoz to bohatě stačí. Klíč zůstává jen v tvém telefonu.</p>`,
   navapp:()=>`<h1 class="h1">Navigační aplikace</h1><p class="lead" style="margin-bottom:10px">Tlačítko Navigace rovnou spustí trasu v téhle aplikaci.</p>
     ${['mapy','google','waze','apple'].map(v=>`<button class="srow ck" data-nv="${v}"><span class="t">${NAVN[v]}${v==='apple'?'<small>Trasu jen naplánuje, „Jet“ klepneš sám</small>':''}</span>${settings.navApp===v?ic('check'):''}</button>`).join('')}`,
   edit:k=>{const f=EDIT[k];return `<h1 class="h1">${f.label}</h1><label class="fld"><span>${f.label}</span><input id="edV" type="${f.type}" value="${esc(settings[f.key]||'')}" placeholder="${f.ph}" ${f.ac?`autocomplete="${f.ac}"`:''}></label>${f.hint?`<p class="hint">${f.hint}</p>`:''}<div class="btns" style="max-width:none;margin-top:14px"><button class="btn pri" id="edSave">Uložit</button></div>`},
@@ -1567,6 +1727,7 @@ const BIND={
     let armed=false;$('wipe').onclick=()=>{if(!armed){armed=true;$('wipe').querySelector('.t').firstChild.textContent='Klepni znovu – smaže úplně vše';return}
       try{Object.keys(localStorage).filter(k=>k.startsWith('martini.')).forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()}},
   uceni:()=>{
+    $('lHist').onclick=()=>$('inHist').click();
     $('pBody').querySelector('[data-t=learnOn]').onclick=()=>{settings.learnOff=!settings.learnOff;saveSettings();showPage('uceni')};
     $('lExport').onclick=async()=>{
       const anon={v:APP_VERSION,stats:learnStats(),log:learn.log.map(x=>({fixed:x.fixed,total:x.total,f:x.f})),tok:learn.tok,
@@ -1596,9 +1757,12 @@ const BIND={
       if(settings.fbEmail){const body=Object.entries(v).map(([k,x])=>`${lab[k]}: ${x>0?'👍':'👎'}`).join('\n')+(c?`\n\n${c}`:'')+`\n\nVerze ${APP_VERSION}`;
         setTimeout(()=>{location.href=`mailto:${encodeURIComponent(settings.fbEmail)}?subject=${encodeURIComponent('Martini rozvoz – zpětná vazba')}&body=${encodeURIComponent(body)}`},300)}}},
   vzhled:()=>{bindRows();$('pBody').querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{settings.theme=b.dataset.th;saveSettings();applyTheme();showPage('vzhled')})},
+  podklad:()=>{bindRows();$('pBody').querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>{
+      if(b.dataset.bs==='mapy'&&!settings.mapyKey){openPage('edit','mapyKey');return}
+      settings.base=b.dataset.bs;saveSettings();setBase();showPage('podklad');toast('Mapa: '+BASEN[baseWant()])})},
   navapp:()=>{$('pBody').querySelectorAll('[data-nv]').forEach(b=>b.onclick=()=>{settings.navApp=b.dataset.nv;saveSettings();showPage('navapp');toast('Navigace: '+NAVN[settings.navApp])})},
   stats:()=>{$('stRange').onclick=e=>{const b=e.target.closest('button');if(!b)return;statRange=b.dataset.r;showPage('stats')}},
-  edit:k=>{const f=EDIT[k],sv=()=>{settings[f.key]=$('edV').value.trim();saveSettings();if(k==='city')orders.filter(o=>!o.city).forEach(o=>{o.geoQ='';o.lat=null});closePage();toast('Uloženo')};
+  edit:k=>{const f=EDIT[k],sv=()=>{settings[f.key]=$('edV').value.trim();saveSettings();if(k==='city')orders.filter(o=>!o.city).forEach(o=>{o.geoQ='';o.lat=null});if(k==='mapyKey'){settings.base=settings.mapyKey?'mapy':'osm';saveSettings();setBase()}closePage();toast('Uloženo')};
     $('edSave').onclick=sv;$('edV').onkeydown=e=>{if(e.key==='Enter')sv()};setTimeout(()=>$('edV').focus(),350)},
   smeny:()=>{
     if($('startShift'))$('startShift').onclick=()=>{settings.shiftStart=Date.now();saveSettings();showPage('smeny');toast('Směna začala')};
