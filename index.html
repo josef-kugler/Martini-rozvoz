@@ -397,25 +397,29 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 .card.pop .strip{animation:stripIn .6s ease}
 @keyframes stripIn{from{filter:brightness(1.35) saturate(.7)}to{filter:none}}
 .dock{overflow:visible}
-.lens{position:absolute;left:0;top:0;height:calc(100% + 20px);border-radius:999px;z-index:3;pointer-events:none;overflow:hidden;opacity:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38) 50%,rgba(255,255,255,.5));
-  -webkit-backdrop-filter:blur(6px) saturate(1.6) brightness(1.05);backdrop-filter:blur(6px) saturate(1.6) brightness(1.05);
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,1),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),
-    inset 0 0 6px rgba(255,255,255,.55),inset 0 -8px 14px -10px rgba(0,0,0,.10),
-    0 0 0 .5px rgba(0,0,0,.06),0 8px 22px rgba(20,22,40,.14),0 1px 3px rgba(20,22,40,.10);
-  transition:opacity .1s ease}
-.lens::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-  background:radial-gradient(60% 40% at 30% 12%,rgba(255,255,255,.7),transparent 70%)}
-.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-  background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 30%,transparent 75%,rgba(255,255,255,.25))}
-.lens canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.lens{position:absolute;left:0;top:0;height:calc(100% + 20px);border-radius:999px;z-index:3;pointer-events:none;overflow:hidden;opacity:0;will-change:transform,opacity;
+  background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.38) 50%,rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(5px) saturate(1.7) brightness(1.05);backdrop-filter:blur(5px) saturate(1.7) brightness(1.05);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.07),0 8px 22px rgba(20,22,40,.14),0 1px 3px rgba(20,22,40,.10)}
+.lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  box-shadow:inset 0 0 0 .5px #fff,inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.7),inset 0 0 7px rgba(255,255,255,.6),inset 0 -8px 14px -10px rgba(0,0,0,.12);
+  background:radial-gradient(55% 40% at 28% 10%,rgba(255,255,255,.75),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.35),transparent 28%,transparent 78%,rgba(255,255,255,.3))}
+.lens .lr,.lens .li{position:absolute;inset:0;border-radius:999px;overflow:hidden}
+.lens .lr{opacity:.9;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.lens .li{background:transparent}
+.lens .lc{position:absolute;left:0;top:0;display:flex;padding:5px;box-sizing:border-box;transform-origin:0 0;will-change:transform}
+.lens .tb{flex:1;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--red-ink)}
+.lens .tb svg{width:24px;height:24px}.lens .tl{font-size:12px;font-weight:700}.lens .ti{position:relative;display:grid;place-items:center}
+.lens .bd{position:absolute;top:-6px;right:-12px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;font-style:normal}
+@keyframes lpop{from{scale:.8}to{scale:1}}
+@keyframes lgoo{0%{scale:.82 .82}30%{scale:1.16 .9}62%{scale:.97 1.03}100%{scale:1 1}}
+.lens.pop{animation:lpop .16s cubic-bezier(.3,1.4,.5,1)}
+.lens.goo{animation:lgoo .42s cubic-bezier(.32,.72,0,1)}
 .dock.lifted .lens{opacity:1}
 .dock.lifted .pill{opacity:0;transition:opacity .08s}
 .dock .pill{transition:transform .26s cubic-bezier(.34,1.4,.5,1),width .26s cubic-bezier(.34,1.4,.5,1),scale .14s,opacity .14s}
-:root:not([data-theme=light]) .lens{background:linear-gradient(180deg,rgba(70,76,100,.6),rgba(45,50,68,.5) 50%,rgba(60,66,88,.55));
-  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 0 6px rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.4)}
-:root:not([data-theme=light]) .lens::before{background:radial-gradient(60% 40% at 30% 12%,rgba(255,255,255,.18),transparent 70%)}
-:root:not([data-theme=light]) .lens::after{background:linear-gradient(180deg,rgba(255,255,255,.1),transparent 30%)}
+:root:not([data-theme=light]) .lens{background:linear-gradient(180deg,rgba(70,76,100,.58),rgba(45,50,68,.48) 50%,rgba(60,66,88,.55));box-shadow:0 8px 22px rgba(0,0,0,.45)}
+:root:not([data-theme=light]) .lens::after{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 0 6px rgba(255,255,255,.12);background:radial-gradient(55% 40% at 28% 10%,rgba(255,255,255,.16),transparent 70%)}
 .histTip{display:flex;gap:10px;align-items:flex-start;background:var(--soft,rgba(118,118,128,.12));border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:15px;line-height:1.35;color:var(--ink)}
 .histTip svg{width:20px;height:20px;flex:none;color:var(--red-ink);margin-top:1px}
 .steps{margin:12px 0 6px;padding-left:22px;font-size:16px;line-height:1.45}.steps li{margin:6px 0}.steps a{color:var(--red-ink);font-weight:600}
@@ -520,7 +524,7 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-07.9';
+const APP_VERSION='2026-12-07.10';
 const NEWS='učení čtečky a nový vzhled';
 const NEWS_V='2026-12-07.2';
 const NEWS_SLIDES=[
@@ -1273,85 +1277,60 @@ function hvSpring({from,to,velocity=0,response=.35,damping=1,onUpdate,onDone}){
   id=requestAnimationFrame(step);return {stop(){cancelAnimationFrame(id);return {x,v}}};
 }
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
-/* čočka = kapka vody: obsah lišty se pod ní zvětší a na okraji láme světlo (počítá se po pixelech, funguje i v Safari) */
+/* Liquid Glass čočka – jen CSS transformace (běží na GPU, nezasekne se ani když appka zrovna překresluje seznam).
+   Uprostřed obsah zvětšený (lensing), v tenkém okraji ještě víc – vypadá to jako lom světla na kraji kapky. */
 const lens=document.createElement('div');lens.className='lens';lens.setAttribute('aria-hidden','true');
-const lcv=document.createElement('canvas');lens.appendChild(lcv);$('dock').appendChild(lens);
-const LD=Math.min(3,devicePixelRatio||1),SR=LD*1.35,MAG=1.22,RIM=15,BEND=9;
-let lensX=0,lensY=0,lensAnim=null,lensDrop=0,dragTab=null,noLensOnce=false,eatClick=-1e9,popT=0;
-let srcCv=document.createElement('canvas'),srcPx=null,srcW=0,srcH=0,srcKey='';
-const iconImg={};
-function iconImage(name,col){const k=name+col;if(iconImg[k])return iconImg[k];
-  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="96" height="96" fill="none" stroke="${col}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${P[name]}</svg>`);
-  iconImg[k]=new Promise(r=>{im.onload=()=>r(im);im.onerror=()=>r(null)});return iconImg[k]}
-const TICON={A:'list',M:'map',D:'checkc'};
-async function lensSource(){
-  const d=$('dock'),W=d.clientWidth,H=d.clientHeight,dr=d.getBoundingClientRect(),cs=getComputedStyle(document.documentElement);
-  const red=cs.getPropertyValue('--red-ink').trim()||'#C7321F',redB=cs.getPropertyValue('--red').trim()||'#E8402B';
-  const key=[W,H,red,...['A','M','D'].map(t=>$('tab'+t).textContent)].join('|');if(key===srcKey&&srcPx)return;
-  const imgs=await Promise.all(['A','M','D'].map(t=>iconImage(TICON[t],red)));
-  srcCv.width=Math.round(W*SR);srcCv.height=Math.round(H*SR);const c=srcCv.getContext('2d',{willReadFrequently:true});c.setTransform(SR,0,0,SR,0,0);c.clearRect(0,0,W,H);
-  const ox=dr.left+d.clientLeft,oy=dr.top+d.clientTop,R=e=>{const r=e.getBoundingClientRect();return {x:r.left-ox,y:r.top-oy,w:r.width,h:r.height}};
-  ['A','M','D'].forEach((t,i)=>{const b=$('tab'+t),sv=b.querySelector('svg'),tl=b.querySelector('.tl'),bd=b.querySelector('.bd');
-    if(sv&&imgs[i]){const r=R(sv);c.drawImage(imgs[i],r.x,r.y,r.w,r.h)}
-    if(tl){const r=R(tl);c.fillStyle=red;c.font='700 12px "Fira Sans",system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(tl.textContent,r.x+r.w/2,r.y+r.h/2+.5)}
-    if(bd){const r=R(bd);c.fillStyle=redB;c.beginPath();c.roundRect?c.roundRect(r.x,r.y,r.w,r.h,r.h/2):c.rect(r.x,r.y,r.w,r.h);c.fill();c.fillStyle='#fff';c.font='800 11px "Fira Sans",system-ui,sans-serif';c.fillText(bd.textContent,r.x+r.w/2,r.y+r.h/2+.5)}});
-  srcW=srcCv.width;srcH=srcCv.height;srcPx=c.getImageData(0,0,srcW,srcH).data;srcKey=key;
-}
-let lmap=null,lmapK='';
-function lensMap(lw,lh,ow,oh){const k=ow+'x'+oh;if(lmapK===k)return lmap;
-  const a=lw/2-lh/2,Rr=lh/2,n=ow*oh,m={idx:[],ox:new Float32Array(n*3),oy:new Float32Array(n*3)};let q=0;
-  for(let j=0;j<oh;j++){const dy=j/LD-lh/2;for(let i=0;i<ow;i++){const dx=i/LD-lw/2,qx=Math.max(Math.abs(dx)-a,0),dist=Math.hypot(qx,dy),edge=Rr-dist;if(edge<=0)continue;
-    const t=Math.min(edge/RIM,1),bend=(1-t)*(1-t)*BEND,nx=dist?Math.sign(dx)*qx/dist:0,ny=dist?dy/dist:0;
-    m.idx.push((i+j*ow)*4);[1.03,1,.97].forEach((c,ch)=>{m.ox[q*3+ch]=dx/MAG+nx*bend*c;m.oy[q*3+ch]=dy/MAG+ny*bend*c});q++}}
-  m.n=q;lmap=m;lmapK=k;return m}
-let limg=null;
-function lensPaint(){
-  if(!srcPx)return;const lw=lens.offsetWidth,lh=lens.offsetHeight,ow=Math.round(lw*LD),oh=Math.round(lh*LD);
-  if(lcv.width!==ow||lcv.height!==oh){lcv.width=ow;lcv.height=oh;limg=null}
-  const c=lcv.getContext('2d');if(!limg)limg=c.createImageData(ow,oh);const o=limg.data;o.fill(0);
-  const m=lensMap(lw,lh,ow,oh),cx=lensX*SR,cy=lensY*SR,W=srcW,Hh=srcH,px=srcPx,ox=m.ox,oy=m.oy,idx=m.idx;
-  for(let q=0;q<m.n;q++){let al=0,r=0,g=0,b=0;
-    for(let ch=0;ch<3;ch++){const ix=(cx+ox[q*3+ch]*SR)|0,iy=(cy+oy[q*3+ch]*SR)|0;if(ix<0||iy<0||ix>=W||iy>=Hh)continue;const s=(iy*W+ix)*4,A=px[s+3];if(!A)continue;
-      if(ch===0)r=px[s]*A;else if(ch===1)g=px[s+1]*A;else b=px[s+2]*A;if(A>al)al=A}
-    if(!al)continue;const k=idx[q];o[k]=r/al;o[k+1]=g/al;o[k+2]=b/al;o[k+3]=al}
-  c.putImageData(limg,0,0);
-}
+lens.innerHTML='<div class="lr"><div class="lc"></div></div><div class="li"><div class="lc"></div></div>';$('dock').appendChild(lens);
+const MAG=1.2,RING=1.55,RIMW=6;
+// pružina Apple (tlumení .74, odezva .32 s) převedená na CSS easing linear()
+const SPRING=(()=>{const z=.74,w=2*Math.PI/.32,wd=w*Math.sqrt(1-z*z),D=.5,pts=[];
+  for(let i=0;i<=40;i++){const t=D*i/40,v=1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t));pts.push(+v.toFixed(4))}pts[40]=1;
+  const lin=`linear(${pts.join(',')})`;return {dur:D*1000,ease:CSS.supports('transition-timing-function',lin)?lin:'cubic-bezier(.3,1.3,.5,1)'}})();
+let G=null,lensX=0,lensDrop=0,dragTab=null,noLensOnce=false,eatClick=-1e9,lensT=0,lensOn=false;
 const tabX=t=>{const b=$('tab'+t);return b.offsetLeft+b.offsetWidth/2};
-function lensSync(cx,v=0){
-  const d=$('dock'),W=d.clientWidth,H=d.clientHeight,lw=lens.offsetWidth,lh=lens.offsetHeight;
-  cx=Math.max(lw/2-3,Math.min(W-lw/2+3,cx));lensX=cx;lensY=H/2;
-  const p=Math.min(1,(performance.now()-popT)/150),pop=.78+.22*(1-Math.pow(1-p,3)),st=Math.min(.24,Math.abs(v)/3000);
-  lens.style.transform=`translate(${cx-lw/2}px,${(H-lh)/2}px)`;lens.style.scale=`${pop*(1+st)} ${pop*(1-st*.5)}`;
-  lensPaint();
+function lensGeom(){const d=$('dock'),W=d.clientWidth,H=d.clientHeight,lw=$('tabA').offsetWidth+20;lens.style.width=lw+'px';
+  const lh=lens.offsetHeight;G={W,H,lw,lh};
+  const cl=['A','M','D'].map(t=>`<div class="tb">${$('tab'+t).innerHTML}</div>`).join('');
+  lens.querySelectorAll('.lc').forEach(c=>{c.innerHTML=cl;c.style.width=W+'px';c.style.height=H+'px'});
+  lens.querySelector('.li').style.cssText=`left:${RIMW}px;top:${RIMW}px;right:${RIMW}px;bottom:${RIMW}px`;
+  // okraj (lom světla) jen v prstenci po obvodu – maska ve tvaru kapsle s dírou
+  const r=lh/2,ri=r-RIMW,m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${lw}' height='${lh}'><path fill-rule='evenodd' d='M${r},0H${lw-r}A${r},${r} 0 0 1 ${lw-r},${lh}H${r}A${r},${r} 0 0 1 ${r},0Z M${r},${RIMW}H${lw-r}A${ri},${ri} 0 0 1 ${lw-r},${lh-RIMW}H${r}A${ri},${ri} 0 0 1 ${r},${RIMW}Z'/></svg>`)}")`;
+  const lr=lens.querySelector('.lr');lr.style.webkitMaskImage=lr.style.maskImage=m}
+function lensPlace(cx,anim){
+  const {W,H,lw,lh}=G;cx=Math.max(lw/2-3,Math.min(W-lw/2+3,cx));lensX=cx;
+  const tr=anim?`transform ${SPRING.dur}ms ${SPRING.ease}`:'none',x=cx-lw/2;
+  lens.style.transition=anim?`${tr},opacity .12s`:'opacity .12s';lens.style.transform=`translate3d(${x}px,${(H-lh)/2}px,0)`;
+  [[lens.querySelector('.lr .lc'),RING,0],[lens.querySelector('.li .lc'),MAG,RIMW]].forEach(([c,S,o])=>{c.style.transition=tr;
+    c.style.transform=`translate3d(${lw/2-o-S*cx}px,${lh/2-o-S*H/2}px,0) scale(${S})`});
 }
-function lensUp(){clearTimeout(lensDrop);lens.style.width=($('tabA').offsetWidth+20)+'px';
-  if(!$('dock').classList.contains('lifted')){popT=performance.now();$('dock').classList.add('lifted')}
-  lensSource().then(()=>lensPaint())}
-function lensDown(){lensDrop=setTimeout(()=>{$('dock').classList.remove('lifted');lens.style.scale=''},20)}
-function lensGo(t,velocity=0){
+function lensUp(){clearTimeout(lensDrop);if(!lensOn){lensGeom();lensOn=true;$('dock').classList.add('lifted')}}
+function lensDown(after){clearTimeout(lensDrop);lensDrop=setTimeout(()=>{lensOn=false;$('dock').classList.remove('lifted');lens.classList.remove('goo','pop');lens.style.scale=''},after)}
+function lensGo(t){
   if(noLensOnce){noLensOnce=false;return}
   if(RM.matches)return;
-  const from=lensAnim?lensAnim.stop().x:($('dock').classList.contains('lifted')?lensX:tabX(dragTab||'A'));
-  lensUp();lensSync(from);
-  lensAnim=hvSpring({from,to:tabX(t),velocity,response:.26,damping:.72,onUpdate:lensSync,onDone:()=>{lensAnim=null;lensDown()}});
+  const from=lensOn?lensX:tabX(dragTab||'A');
+  lensUp();lensPlace(from,false);lens.getBoundingClientRect();
+  lens.classList.remove('goo','pop');void lens.offsetWidth;lens.classList.add('goo');
+  lensPlace(tabX(t),true);lensDown(SPRING.dur*.8);
 }
-// tažení prstem po liště
+// tažení prstem po liště (čočka jede 1:1 s prstem, po puštění pružina na nejbližší záložku)
 (()=>{const d=$('dock');let sx=0,on=false,drag=false,hist=[];
   const vel=()=>{const a=hist[0],b=hist[hist.length-1];return b[1]>a[1]?(b[0]-a[0])/((b[1]-a[1])/1000):0};
-  d.addEventListener('pointerdown',e=>{if(!e.target.closest('.tb')||RM.matches)return;on=true;drag=false;sx=e.clientX;hist=[[e.clientX,performance.now()]];dragTab=tab;lensSource()});
+  d.addEventListener('pointerdown',e=>{if(!e.target.closest('.tb')||RM.matches)return;on=true;drag=false;sx=e.clientX;hist=[[e.clientX,performance.now()]];dragTab=tab});
   d.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx;
-    if(!drag&&Math.abs(dx)>8){drag=true;try{d.setPointerCapture(e.pointerId)}catch(_){}if(lensAnim){lensAnim.stop();lensAnim=null}lensUp();$('pill').classList.remove('squish')}
+    if(!drag&&Math.abs(dx)>8){drag=true;try{d.setPointerCapture(e.pointerId)}catch(_){}lensUp();lens.classList.remove('goo');lens.classList.add('pop');$('pill').classList.remove('squish')}
     if(!drag)return;hist.push([e.clientX,performance.now()]);if(hist.length>5)hist.shift();
-    lensSync(e.clientX-d.getBoundingClientRect().left-d.clientLeft,vel())});
+    const v=vel(),st=Math.min(.2,Math.abs(v)/3200);lens.style.scale=`${1+st} ${1-st*.5}`;
+    lensPlace(e.clientX-d.getBoundingClientRect().left-d.clientLeft,false)});
   const end=e=>{if(!on)return;on=false;if(!drag)return;drag=false;eatClick=performance.now();
     const v=vel(),proj=lensX+v*.1,t=['A','M','D'].reduce((best,k)=>Math.abs(tabX(k)-proj)<Math.abs(tabX(best)-proj)?k:best,'A');
-    lensAnim=hvSpring({from:lensX,to:tabX(t),velocity:v,response:.26,damping:.7,onUpdate:lensSync,onDone:()=>{lensAnim=null;lensDown()}});
+    lens.style.transition+=',scale .3s cubic-bezier(.3,1.4,.5,1)';lens.style.scale='1 1';lensPlace(tabX(t),true);lensDown(SPRING.dur*.8);
     if(t!==tab){noLensOnce=true;$('tab'+t).onclick()}};
   d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
   d.addEventListener('click',e=>{if(performance.now()-eatClick<350){e.stopPropagation();e.preventDefault()}},true);
 })();
 const TORD={A:0,M:1,D:2};
-function switchTab(t){if(t===tab)return false;if(!lensAnim&&!$('dock').classList.contains('lifted'))dragTab=tab;const dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
+function switchTab(t){if(t===tab)return false;if(!lensOn)dragTab=tab;const dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
   [m,w].forEach(el=>{el.classList.remove('in-l','in-r');void el.offsetWidth;el.classList.add('in-'+dir)});
   lensGo(t);return true}
 $('tabA').onclick=()=>{switchTab('A');render()};$('tabD').onclick=()=>{switchTab('D');render()};
