@@ -330,9 +330,7 @@ a.dr{color:var(--ink)}
   transition:transform .42s cubic-bezier(.34,1.45,.5,1),width .42s cubic-bezier(.34,1.45,.5,1),scale .18s}
 :root:not([data-theme=light]) .dock .pill{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
 .dock .pill.squish{scale:1.06 .92}
-.dock{transition:transform .32s cubic-bezier(.3,1.3,.5,1),background-color .2s}
-.dock.press{transform:translateX(-50%) scale(1.03);background-color:rgba(255,255,255,.82)}
-:root:not([data-theme=light]) .dock.press{background-color:rgba(40,44,60,.75)}
+
 main{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
 /* mapa přes celou obrazovku pod sklem */
 body.mapmode #mapWrap{position:fixed;inset:0;height:auto;margin:0;border-radius:0;z-index:0}
@@ -424,7 +422,7 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 .lens.goo{animation:lgoo .3s cubic-bezier(.32,.72,0,1)}
 .dock.lifted .lens{opacity:1}
 .dock.lifted .pill{opacity:0;transition:opacity .08s}
-.dock .pill{transition:transform .26s cubic-bezier(.34,1.4,.5,1),width .26s cubic-bezier(.34,1.4,.5,1),scale .14s,opacity .14s}
+.dock .pill{transition:none}
 :root:not([data-theme=light]) .lens .li{background:rgba(60,66,90,.25)}
 :root:not([data-theme=light]) .lens{background:linear-gradient(180deg,rgba(70,76,100,.7),rgba(45,50,68,.6) 50%,rgba(60,66,88,.66));box-shadow:0 8px 22px rgba(0,0,0,.45)}
 :root:not([data-theme=light]) .lens::after{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.45),inset 0 1.5px 1px rgba(255,255,255,.35),inset 0 0 6px rgba(255,255,255,.12);background:radial-gradient(55% 40% at 28% 10%,rgba(255,255,255,.16),transparent 70%)}
@@ -532,7 +530,7 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-07.12';
+const APP_VERSION='2026-12-07.13';
 const NEWS='učení čtečky a nový vzhled';
 const NEWS_V='2026-12-07.2';
 const NEWS_SLIDES=[
@@ -1234,8 +1232,6 @@ $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('poin
 function sortKey(o){const t=timing(o);return t.diff!=null?t.diff:1e6+(parseInt(o.num)||0)}
 function movePill(){const on=$('tab'+tab),p=$('pill');if(!on||!p)return;p.style.width=on.offsetWidth+'px';p.style.transform=`translateX(${on.offsetLeft}px)`}
 addEventListener('resize',()=>movePill());
-// „tekuté“ stlačení kapsle při přepnutí
-['A','M','D'].forEach(t=>{const b=$('tab'+t);b.addEventListener('pointerdown',()=>{$('pill').classList.add('squish')});b.addEventListener('pointerup',()=>setTimeout(()=>$('pill').classList.remove('squish'),120))});
 function render(){
   if(drag)return;
   const act=orders.filter(o=>o.status!=='dorucena'),done=orders.filter(o=>o.status==='dorucena');
@@ -1284,65 +1280,8 @@ function hvSpring({from,to,velocity=0,response=.35,damping=1,onUpdate,onDone}){
     if(Math.abs(d)<.5&&Math.abs(v)<4){onUpdate(to,0);onDone&&onDone();return}id=requestAnimationFrame(step)};
   id=requestAnimationFrame(step);return {stop(){cancelAnimationFrame(id);return {x,v}}};
 }
-const RM=matchMedia('(prefers-reduced-motion: reduce)');
-/* Liquid Glass čočka podle záznamu iOS: při dotyku se lišta lehce zvětší a výběr se zvedne do čočky,
-   čočka hned jede za prstem, dokud držíš, zůstane nad záložkou; po puštění se smrští do šedé pilulky.
-   Jen CSS transformace – běží na GPU, nezasekne se. */
-const lens=document.createElement('div');lens.className='lens';lens.setAttribute('aria-hidden','true');
-lens.innerHTML='<div class="lr"><div class="lc"></div></div><div class="li"><div class="lc"></div></div>';$('dock').appendChild(lens);
-const MAG=1.16,RING=1.6,RIMW=7;
-const SPRING=(()=>{const z=.72,w=2*Math.PI/.22,wd=w*Math.sqrt(1-z*z),D=.34,pts=[];
-  for(let i=0;i<=40;i++){const t=D*i/40,v=1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t));pts.push(+v.toFixed(4))}pts[40]=1;
-  const lin=`linear(${pts.join(',')})`;return {dur:D*1000,ease:CSS.supports('transition-timing-function',lin)?lin:'cubic-bezier(.3,1.3,.5,1)'}})();
-let G=null,lensX=0,lensDrop=0,dragTab=null,eatClick=-1e9,lensOn=false,lensTarget=null,lensArrive=0,pressing=false;
-const tabX=t=>{const b=$('tab'+t);return b.offsetLeft+b.offsetWidth/2};
-function lensGeom(){const d=$('dock'),W=d.clientWidth,H=d.clientHeight,tw=$('tabA').offsetWidth,lw=Math.round(tw*1.28);lens.style.width=lw+'px';
-  const lh=lens.offsetHeight;G={W,H,lw,lh};lens.style.setProperty('--sx',(tw/lw).toFixed(3));lens.style.setProperty('--sy',((H-10)/lh).toFixed(3));
-  const cl=['A','M','D'].map(t=>`<div class="tb">${$('tab'+t).innerHTML}</div>`).join('');
-  lens.querySelectorAll('.lc').forEach(c=>{c.innerHTML=cl;c.style.width=W+'px';c.style.height=H+'px'});
-  lens.querySelector('.li').style.cssText=`left:${RIMW}px;top:${RIMW}px;right:${RIMW}px;bottom:${RIMW}px`;
-  const r=lh/2,ri=r-RIMW,m=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${lw}' height='${lh}'><path fill-rule='evenodd' d='M${r},0H${lw-r}A${r},${r} 0 0 1 ${lw-r},${lh}H${r}A${r},${r} 0 0 1 ${r},0Z M${r},${RIMW}H${lw-r}A${ri},${ri} 0 0 1 ${lw-r},${lh-RIMW}H${r}A${ri},${ri} 0 0 1 ${r},${RIMW}Z'/></svg>`)}")`;
-  const lr=lens.querySelector('.lr');lr.style.webkitMaskImage=lr.style.maskImage=m}
-function lensPlace(cx,anim){
-  const {W,H,lw,lh}=G;cx=Math.max(lw/2-6,Math.min(W-lw/2+6,cx));lensX=cx;
-  const tr=anim?`transform ${SPRING.dur}ms ${SPRING.ease}`:'none',x=cx-lw/2;
-  lens.style.transition=anim?`${tr},opacity .1s`:'opacity .1s';lens.style.transform=`translate3d(${x}px,${(H-lh)/2}px,0)`;
-  [[lens.querySelector('.lr .lc'),RING,0],[lens.querySelector('.li .lc'),MAG,RIMW]].forEach(([c,S,o])=>{c.style.transition=tr;
-    c.style.transform=`translate3d(${lw/2-o-S*cx}px,${lh/2-o-S*H/2}px,0) scale(${S})`});
-}
-// skutečná poloha čočky uprostřed pohybu (aby šla chytit a otočit)
-const lensNow=()=>{try{return new DOMMatrix(getComputedStyle(lens).transform).m41+G.lw/2}catch(e){return lensX}};
-function lensUp(){clearTimeout(lensDrop);lens.classList.remove('land');$('dock').classList.remove('landing');if(!lensOn){lensGeom();lensOn=true;$('dock').classList.add('lifted');lens.classList.remove('goo');lens.classList.add('pop')}}
-function lensDown(){if(pressing||!lensOn)return;clearTimeout(lensDrop);const wait=Math.max(0,lensArrive-performance.now())+110;
-  lensDrop=setTimeout(()=>{lens.classList.remove('goo','pop');lens.style.scale='';lens.classList.add('land');$('dock').classList.add('landing');
-    lensDrop=setTimeout(()=>{lensOn=false;lensTarget=null;$('dock').classList.remove('lifted','landing');lens.classList.remove('land')},150)},wait)}
-function lensGo(t,fromTab=tab){
-  if(RM.matches)return;
-  if(lensOn&&lensTarget===t){lensDown();return}
-  const was=lensOn,from=was?lensNow():tabX(fromTab);
-  lensUp();lensPlace(from,false);lens.getBoundingClientRect();
-  if(was||t!==fromTab){lens.classList.remove('goo','pop');void lens.offsetWidth;lens.classList.add('goo')}
-  lensPlace(tabX(t),true);lensTarget=t;lensArrive=performance.now()+SPRING.dur*.55;lensDown();
-}
-(()=>{const d=$('dock');let sx=0,on=false,drag=false,hist=[];
-  const vel=()=>{const a=hist[0],b=hist[hist.length-1];return b[1]>a[1]?(b[0]-a[0])/((b[1]-a[1])/1000):0};
-  const tabOf=e=>{const b=e.target.closest('.tb');return b?b.id.slice(3):null};
-  d.addEventListener('pointerdown',e=>{const t=tabOf(e);if(!t||RM.matches)return;on=true;drag=false;sx=e.clientX;hist=[[e.clientX,performance.now()]];dragTab=tab;
-    pressing=true;d.classList.add('press');lensGo(t)});   // reakce už na dotyk, ne až na puštění
-  d.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx;
-    if(!drag&&Math.abs(dx)>8){drag=true;try{d.setPointerCapture(e.pointerId)}catch(_){}lensUp();const x=lensNow();lensPlace(x,false);lens.classList.remove('goo');$('pill').classList.remove('squish')}
-    if(!drag)return;hist.push([e.clientX,performance.now()]);if(hist.length>5)hist.shift();
-    const v=vel(),st=Math.min(.2,Math.abs(v)/3200);lens.style.scale=`${1+st} ${1-st*.5}`;
-    lensPlace(e.clientX-d.getBoundingClientRect().left-d.clientLeft,false)});
-  const end=e=>{if(!on)return;on=false;pressing=false;d.classList.remove('press');
-    if(!drag){lensDown();return}
-    drag=false;eatClick=performance.now();
-    const v=vel(),proj=lensX+v*.1,t=['A','M','D'].reduce((best,k)=>Math.abs(tabX(k)-proj)<Math.abs(tabX(best)-proj)?k:best,'A');
-    lens.style.transition+=',scale .3s cubic-bezier(.3,1.4,.5,1)';lens.style.scale='1 1';lensPlace(tabX(t),true);lensTarget=t;lensArrive=performance.now()+SPRING.dur*.55;
-    if(t!==tab)$('tab'+t).onclick();lensDown()};
-  d.addEventListener('pointerup',end);d.addEventListener('pointercancel',end);
-  d.addEventListener('click',e=>{if(performance.now()-eatClick<350){e.stopPropagation();e.preventDefault()}},true);
-})();
+/* spodní lišta: výběr jen přeskočí, bez animace (plynulé na každém telefonu) */
+function lensGo(){}
 const TORD={A:0,M:1,D:2};
 function switchTab(t){if(t===tab)return false;const prev=tab,dir=TORD[t]>TORD[tab]?'r':'l';tab=t;const m=document.querySelector('main'),w=$('mapWrap');
   [m,w].forEach(el=>{el.classList.remove('in-l','in-r');void el.offsetWidth;el.classList.add('in-'+dir)});
