@@ -19,7 +19,7 @@
 /* Martini rozvoz – tmavý vzhled inspirovaný kurýrními appkami, akcent červená */
 :root{
   --bg:#0B0E17; --card:#161A27; --card2:#1E2332; --top:#0B0E17;
-  --red:#E8402B; --red-ink:#FF7A66; --red-deep:#B8301F; --blue:#3D8FD9; --green:#4DB84C; --green-ink:#2E8B2D;
+  --red:#D93A25; --red-ink:#FF7A66; --red-deep:#B8301F; --blue:#2A74C2; --green:#4DB84C; --green-ink:#277A26;
   --line:rgba(255,255,255,.08); --field:#2B3146; --soft:rgba(255,255,255,.08);
   --ink:#EDEAE5; --muted:#8E93AB; --faint:#5C6178;
   --ease:cubic-bezier(.32,.72,0,1);
@@ -115,10 +115,10 @@ a.dr{color:var(--ink)}
 .call svg,.nav svg{width:20px;height:20px}
 .call.off,.nav.off{opacity:.3;pointer-events:none}
 .back{flex:1.3;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;background:var(--card2)}
-.slide{flex:1.3;position:relative;background:var(--green);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.st-jedu .slide{background:#3DA53C}
+.slide{flex:1.3;position:relative;background:#2E9A3B;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.st-jedu .slide{background:#2B8F3A}
 .slide .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:42px;color:#fff;font-size:15px;font-weight:700;pointer-events:none;white-space:nowrap}
-.slide .lbl::after{content:"›››";margin-left:5px;letter-spacing:-1px;opacity:.7;animation:hint 1.6s infinite}
+.slide .lbl::after{content:"›››";margin-left:5px;letter-spacing:-1px;opacity:.7;animation:hint 1.6s 3}
 @keyframes hint{50%{opacity:.25}}
 .slide .knob{position:absolute;left:4px;top:4px;bottom:4px;width:40px;border-radius:11px;background:#fff;color:var(--green-ink);display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,.25);cursor:grab}
 .slide .knob svg{width:22px;height:22px;stroke-width:2.6}
@@ -312,7 +312,8 @@ a.dr{color:var(--ink)}
 .cam{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12),0 8px 22px rgba(232,64,43,.38)}
 .tabs{background:transparent;padding:0 10px 6px;top:calc(env(safe-area-inset-top) + 62px);pointer-events:none}
 .tabs>*{pointer-events:auto}
-.tabs .route{width:auto;height:36px;padding:0 12px;gap:6px;color:var(--ink);background:var(--gl-bg)}
+.tabs .route{width:auto;height:36px;padding:0 12px;gap:6px;color:var(--ink);background:var(--gl-bg);position:relative}
+.tabs .route::after{content:"";position:absolute;inset:-4px}
 .tabs .route.on{background:var(--red);color:#fff;border-color:rgba(255,255,255,.35)}
 .tabs .route::after{content:"Trasa";font-size:14px;font-weight:700}
 .sum{height:36px;padding:0 13px;border-radius:999px;margin-left:auto}
@@ -382,7 +383,7 @@ body.mapmode .logo{display:none}
 /* odpočet do doručení (vyzvednutá) */
 .strip .tm.tcd{gap:0}
 .cd{display:flex;flex-direction:column;align-items:flex-end;line-height:1}
-.cd small{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.92}
+.cd small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;opacity:.92}
 .cd i{font-style:normal;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
 .cd.neg i{background:#fff;color:var(--red-deep);border-radius:7px;padding:1px 6px 0;font-size:17px;margin-top:2px}
 /* animace: přepnutí záložek, kapsle, změna stavu */
@@ -448,8 +449,8 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
   transform:translateY(105%);transition:transform .4s var(--ease),visibility 0s .4s;visibility:hidden;box-shadow:0 -8px 32px rgba(0,0,0,.4);max-width:640px;margin:0 auto}
 .sheet.on{transform:none;visibility:visible;transition:transform .4s var(--ease)}
 #ov{z-index:54}
-.sh-head{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;position:relative}
-.sh-head::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:rgba(255,255,255,.2)}
+.sh-head{display:flex;align-items:center;justify-content:space-between;padding:8px 6px 2px;position:relative;touch-action:none;cursor:grab}
+.sh-head::before{content:"";position:absolute;top:6px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:9px;background:rgba(127,130,145,.4)}
 .sh-head h3{margin:14px 0 4px;font-size:17px;font-weight:700}
 .sh-head button{height:44px;padding:0 12px;font-size:17px;color:var(--red-ink);margin-top:10px;min-width:84px}
 .sh-head .save{font-weight:800}
@@ -530,14 +531,15 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-07.13';
-const NEWS='učení čtečky a nový vzhled';
-const NEWS_V='2026-12-07.2';
+const APP_VERSION='2026-12-16.1';
+const NEWS='odpočet, Mapy.com a lepší ovládání';
+const NEWS_V='2026-12-16.1';
 const NEWS_SLIDES=[
-  ['spark','Čtečka se učí','Když po vyfocení něco opravíš, appka si to zapamatuje a příště účtenku přečte správně.'],
-  ['user','Stálí zákazníci','Podle telefonu pozná zákazníka, u kterého už jsi byl, a doplní adresu i jméno.'],
-  ['star','Liquid Glass','Nový skleněný vzhled s plovoucí lištou dole a mapou přes celou obrazovku.'],
-  ['chart','Přesnost čtení','V Nastavení → Učení čtečky uvidíš, jak přesně appka čte a co nejčastěji opravuješ.']];
+  ['clock','Odpočet do doručení','U vyzvednuté objednávky vidíš rovnou, kolik minut zbývá. Když je pozdě, číslo je v červeném rámečku.'],
+  ['map','Mapy.com','Pod trasou jsou teď mapy od Mapy.com. Přepnout na OpenStreetMap jde v Nastavení → Mapový podklad.'],
+  ['right','Rychlejší potvrzení','Posuvník Vyzvednuta / Doručena stačí rychle švihnout. Pomalé popojetí se vrátí, takže nic nepotvrdíš omylem.'],
+  ['down','Okna stáhneš dolů','Okno, které vyjede zespodu, zavřeš stažením prstem dolů – jako na iPhonu.'],
+  ['receipt','Učení ze starých účtenek','V Nastavení → Učení čtečky nahraješ víc starých účtenek najednou a čtečka se z nich naučí.']];
 let updChecked=0;
 async function checkUpdate(){
   if(!/^https?:$/.test(location.protocol)||Date.now()-updChecked<60000)return;updChecked=Date.now();
@@ -757,7 +759,7 @@ function parseReceipt(text){
   o.items=itemsFromLines(L);
   return o;
 }
-const itemsToText=items=>items.map(it=>`${it.q}x ${it.name}`+it.ex.map(e=>`\n+ ${e}`).join('')).join('\n');
+const itemsToText=items=>(items||[]).map(it=>`${it.q||1}x ${it.name||it.n||''}`+(it.ex||[]).map(e=>`\n+ ${e}`).join('')).join('\n');
 
 /* ================= fotka → ořez účtenky, zvětšení, kontrast ================= */
 function loadImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('fotku se nepodařilo otevřít'));im.src=u})}
@@ -908,7 +910,20 @@ function openSheet(title,html,ok,okFn){
 function closeSheet(){$('ov').classList.remove('on');$('sheet').classList.remove('on');onOk=null}
 let curHist=null;const cancelSheet=()=>{closeSheet();if(curHist){const h=curHist;h.going=false;h.next()}};
 $('shCancel').onclick=cancelSheet;$('ov').onclick=cancelSheet;$('shOk').onclick=()=>onOk&&onOk();
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('sheet').classList.contains('on'))cancelSheet()});
+/* sheet jde stáhnout dolů za hlavičku (1:1 s prstem, rozhoduje i rychlost švihu, nahoru gumový odpor) */
+(()=>{const sh=$('sheet'),hd=sh.querySelector('.sh-head');let d=null;
+  hd.addEventListener('pointerdown',e=>{if(e.target.closest('button')||!sh.classList.contains('on'))return;d={y0:e.clientY,y:0,h:[[e.clientY,performance.now()]],id:e.pointerId,on:false};try{hd.setPointerCapture(e.pointerId)}catch(_){}});
+  hd.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;let y=e.clientY-d.y0;
+    if(!d.on){if(Math.abs(y)<6)return;d.on=true;sh.style.transition='none'}
+    if(y<0){const H=sh.offsetHeight;y=-(-y*H*.55)/(H+.55*-y)}
+    d.y=y;d.h.push([e.clientY,performance.now()]);if(d.h.length>5)d.h.shift();sh.style.transform=`translateY(${y}px)`});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;const x=d;d=null;if(!x.on)return;
+    const v=x.h.length>1?(()=>{const a=x.h[0],b=x.h[x.h.length-1];return b[1]>a[1]&&performance.now()-b[1]<90?(b[0]-a[0])/((b[1]-a[1])/1000):0})():0;
+    const proj=x.y+(v/1000)*.99/(1-.99);sh.style.transition='';sh.style.transform='';
+    if(proj>sh.offsetHeight*.35)cancelSheet()};
+  hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+})();
 let toastT,undoFn;
 function toast(msg,undo){
   $('toastTxt').textContent=msg;undoFn=undo;$('toast').classList.toggle('undo',!!undo);
@@ -1149,7 +1164,7 @@ function cardHtml(o){
   const cash=o.pay==='zaplaceno'?`<span class="cash paid">${ic('check')}Zaplaceno</span>`
     :o.pay==='karta'?`<span class="cash kart">${ic('ccard')}${has?kc(o.collect):'?'}</span>`
     :has?`<span class="cash">${ic('bill')}${kc(o.collect)}</span>`:`<span class="cash unk">${ic('bill')}?</span>`;
-  const items=(o.items||[]).map(it=>`<div class="it"><span class="q">${it.q}x</span><span>${esc(it.name)}${it.ex.map(e=>`<span class="ex">${esc(e)}</span>`).join('')}</span></div>`).join('');
+  const items=(o.items||[]).map(it=>`<div class="it"><span class="q">${it.q||1}x</span><span>${esc(it.name||it.n||'')}${(it.ex||[]).map(e=>`<span class="ex">${esc(e)}</span>`).join('')}</span></div>`).join('');
   const payRow=o.pay==='zaplaceno'?`Zaplaceno online${o.total?` · ${kc(o.total)}`:''}`:`Vybrat ${PAYW[o.pay]||''}: <b>${has?kc(o.collect):'?'}</b>`;
   const bar=act?`<div class="slide" data-to="${o.status==='nova'?'jedu':'dorucena'}"><span class="lbl">${o.status==='nova'?'Vyzvednuta':'Doručena'}</span><div class="knob">${ic('right')}</div></div>`
     :`<button class="back" data-a="nova">${ic('undo')}Vrátit</button>`;
@@ -1211,16 +1226,17 @@ $('list').addEventListener('pointerdown',e=>{
   const knob=e.target.closest('.knob');if(!knob)return;
   const sl=knob.parentElement;e.preventDefault();
   sl.classList.remove('snap');knob.setPointerCapture(e.pointerId);
-  drag={sl,knob,lbl:sl.querySelector('.lbl'),x0:e.clientX,max:sl.clientWidth-knob.offsetWidth-10,x:0,id:e.pointerId};
+  drag={sl,knob,lbl:sl.querySelector('.lbl'),x0:e.clientX,max:sl.clientWidth-knob.offsetWidth-10,x:0,id:e.pointerId,h:[[e.clientX,performance.now()]]};
 });
 $('list').addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  drag.x=Math.max(0,Math.min(drag.max,e.clientX-drag.x0));
+  drag.x=Math.max(0,Math.min(drag.max,e.clientX-drag.x0));drag.h.push([e.clientX,performance.now()]);if(drag.h.length>5)drag.h.shift();
   drag.knob.style.transform=`translateX(${drag.x}px)`;drag.lbl.style.opacity=String(1-drag.x/drag.max*.9);
 });
 function endDrag(e){
   if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;d.sl.classList.add('snap');
-  if(d.x>=d.max*.82){
+  const a=d.h[0],b=d.h[d.h.length-1],v=b[1]>a[1]&&performance.now()-b[1]<90?(b[0]-a[0])/((b[1]-a[1])/1000):0,proj=d.x+(v/1000)*.995/(1-.995);
+  if(d.x>=d.max*.82||(d.x>d.max*.35&&proj>=d.max)){
     d.knob.style.transform=`translateX(${d.max}px)`;d.lbl.style.opacity='0';
     const o=orders.find(x=>x.id===d.sl.closest('.card').dataset.id);
     setTimeout(()=>o&&setStatus(o,d.sl.dataset.to),220);
