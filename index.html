@@ -313,7 +313,7 @@ a.dr{color:var(--ink)}
 .tabs{background:transparent;padding:0 10px 6px;top:calc(env(safe-area-inset-top) + 62px);pointer-events:none}
 .tabs>*{pointer-events:auto}
 .tabs .route{width:auto;height:36px;padding:0 12px;gap:6px;color:var(--ink);background:var(--gl-bg);position:relative}
-.tabs .route::after{content:"";position:absolute;inset:-4px}
+.tabs .route::before{content:"";position:absolute;inset:-5px}
 .tabs .route.on{background:var(--red);color:#fff;border-color:rgba(255,255,255,.35)}
 .tabs .route::after{content:"Trasa";font-size:14px;font-weight:700}
 .sum{height:36px;padding:0 13px;border-radius:999px;margin-left:auto}
@@ -531,7 +531,7 @@ main.in-r{animation:inR .24s cubic-bezier(.32,.72,0,1)} main.in-l{animation:inL 
 <script>
 {
 /* ================= verze + automatická aktualizace ================= */
-const APP_VERSION='2026-12-16.1';
+const APP_VERSION='2026-12-16.2';
 const NEWS='odpočet, Mapy.com a lepší ovládání';
 const NEWS_V='2026-12-16.1';
 const NEWS_SLIDES=[
